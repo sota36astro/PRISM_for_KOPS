@@ -1,0 +1,6 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/codes/.venv/bin/python",
+  "python-envs.workspaceSearchPaths": [
+    "codes/.venv"
+  ]
+}

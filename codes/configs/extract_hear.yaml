@@ -1,0 +1,11 @@
+# First produce J00191270_d2_trace.json. A standard at another slit position
+# should have its own arc extraction using that standard's saved trace.
+input: ../../workdir/261130/He+Ar_d.fits
+read_only_root: ../../data
+output_dir: ../../workdir/261130
+role: arc
+trace_from: ../../workdir/261130/J00191270_d2_trace.json
+extraction:
+  aperture_width: 10.0
+  background_subtract: false
+  min_coverage: 0.8

@@ -1,0 +1,43 @@
+# Paths are relative to this codes directory (the directory of this file).
+# KOPSpipeline/{codes,data/YYMMDD/spec,workdir/YYMMDD}
+data_root: ../data
+work_root: ../workdir
+date_directory: "{date}/spec"       # data_root からの相対パス
+work_date_directory: "{date}"       # work_root からの相対パス
+defaults:
+  trace:
+    mode: auto
+    search_radius: 12
+    bin_width: 32
+    degree: 2
+    min_snr: 5.0
+    min_bins: 5
+    max_rms: 0.5
+  extraction:
+    aperture_width: 10.0
+    background_subtract: true
+    background_intervals: [[-25.0, -10.0], [10.0, 25.0]]
+    background_degree: 1
+    background_sigma: 4.0
+    min_background_pixels: 8
+    min_coverage: 0.8
+# Names match FITS OBJECT, ignoring case. Standards remain in the same directory.
+objects: {}
+observations: {}
+
+# Stage 01: statistics use two slit-free edge bands; calibration is never scaled.
+preprocessing:
+  raw_pattern: '*.fits'
+  master_source: auto
+  master_archive_update: true
+  master_archive: master_dark   # work_root 基準。品質確認済みマスターの保管先
+  allow_single: true
+  master_library: []
+  quality:
+    stat_mode: edges
+    edge_rows: 64
+    edge_trim: 8
+    dispersion_trim: 8
+    reference_enabled: false
+  residual_limit: null
+  residual_action: hold

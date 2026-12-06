@@ -1,0 +1,23 @@
+# Pixel centres are ZERO-BASED. Relative paths resolve from this YAML file.
+input: ../../workdir/261130/J00191270_d2.fits
+read_only_root: ../../data
+output_dir: ../../workdir/261130
+role: science
+trace:
+  mode: auto
+  initial_center: 453.3
+  search_radius: 12
+  bin_width: 32
+  degree: 2
+  x_range: [80, 1000]
+  min_snr: 5.0
+  min_bins: 5
+  max_rms: 0.5
+extraction:
+  aperture_width: 10.0
+  background_subtract: true
+  background_intervals: [[-25.0, -10.0], [10.0, 25.0]]
+  background_degree: 1
+  background_sigma: 4.0
+  min_background_pixels: 8
+  min_coverage: 0.8

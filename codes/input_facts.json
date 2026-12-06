@@ -1,0 +1,209 @@
+{
+  "inspected_date_JST": "2026-12-01",
+  "source_root": "/home/sotagoto/iriki/KOspec/J00191270/261130/spec",
+  "development_root": "/home/sotagoto/coding/KOPS_analysis_pipeline",
+  "raw_count": 40,
+  "raw_bytes": 174528000,
+  "raw_groups": [
+    {
+      "object": "He+Ar",
+      "exptime_s": 300.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 1
+    },
+    {
+      "object": "He",
+      "exptime_s": 300.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 1
+    },
+    {
+      "object": "dark",
+      "exptime_s": 300.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 1
+    },
+    {
+      "object": "J00191270",
+      "exptime_s": 900.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 3
+    },
+    {
+      "object": "HR718",
+      "exptime_s": 5.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 3
+    },
+    {
+      "object": "J035000",
+      "exptime_s": 1800.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 3
+    },
+    {
+      "object": "dark",
+      "exptime_s": 5.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 10
+    },
+    {
+      "object": "dark",
+      "exptime_s": 900.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 10
+    },
+    {
+      "object": "dark",
+      "exptime_s": 1800.0,
+      "shape": [
+        1032,
+        1056
+      ],
+      "count": 8
+    }
+  ],
+  "python": "3.12.3",
+  "installed_packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "astropy": "6.0.0",
+    "matplotlib": "3.6.3",
+    "ccdproc": null,
+    "specreduce": null,
+    "specutils": null,
+    "aspired": null,
+    "pyraf": "2.2.1"
+  },
+  "missing_example_raw_header_fields": [
+    "GAIN",
+    "EGAIN",
+    "RDNOISE",
+    "READNOIS",
+    "SATURATE",
+    "CCDTEMP",
+    "CCD-TEMP",
+    "BINNING",
+    "XBINNING",
+    "YBINNING",
+    "BUNIT"
+  ],
+  "example_products": {
+    "dark900.fits": {
+      "hdus": [
+        {
+          "name": "PRIMARY",
+          "shape": [
+            1032,
+            1056
+          ],
+          "unit": null
+        },
+        {
+          "name": "NVALID",
+          "shape": [
+            1032,
+            1056
+          ],
+          "unit": null
+        },
+        {
+          "name": "BPM",
+          "shape": [
+            1032,
+            1056
+          ],
+          "unit": null
+        }
+      ],
+      "ncombine": 7,
+      "fallback": false
+    },
+    "dark300_one.fits": {
+      "hdus": [
+        {
+          "name": "PRIMARY",
+          "shape": [
+            1032,
+            1056
+          ],
+          "unit": null
+        },
+        {
+          "name": "NVALID",
+          "shape": [
+            1032,
+            1056
+          ],
+          "unit": null
+        },
+        {
+          "name": "BPM",
+          "shape": [
+            1032,
+            1056
+          ],
+          "unit": null
+        }
+      ],
+      "ncombine": 1,
+      "fallback": true
+    },
+    "HR718_a.fits": {
+      "hdus": [
+        {
+          "name": "PRIMARY",
+          "shape": [
+            2,
+            1,
+            1056
+          ],
+          "unit": null
+        }
+      ],
+      "ncombine": null,
+      "fallback": null
+    },
+    "J00191270_calib.fits": {
+      "hdus": [
+        {
+          "name": "PRIMARY",
+          "shape": [
+            2,
+            1,
+            1056
+          ],
+          "unit": "erg/cm2/s/A"
+        }
+      ],
+      "ncombine": null,
+      "fallback": null
+    }
+  },
+  "pipeline_implemented": false,
+  "external_packages_installed_in_this_study": false
+}
