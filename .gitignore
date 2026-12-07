@@ -1,5 +1,3 @@
-data/
-workdir/
 codes/.venv/
 codes/test_outputs/
 codes/pipeline.local.yaml
