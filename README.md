@@ -8,7 +8,7 @@ KOPSの生スペクトル画像から、観測日ごとに波長・強度校正�
 
 ## 入力と処理の流れ
 
-一晩分の生FITSを `data/YYMMDD/spec/` にまとめます。科学観測のほかに、ダーク減算用のダーク、波長校正用のHe+Ar比較灯、強度校正用の分光標準星が必要です。適合する当夜ダークがない場合は、同梱の夜別マスターダークを使えます。観測した標準星に対応する参照スペクトルは設定で指定します。
+一晩分の生FITSを `data/YYMMDD/spec/` にまとめます。科学観測のほかに、ダーク減算用のダーク、波長校正用のHe+Ar比較灯、強度校正用の分光標準星が必要です。適合する当夜ダークがない場合は、`workdir/master_dark/combined/` に同梱した同じ露光時間のマスターを優先します。観測した標準星に対応する参照スペクトルは設定で指定します。
 
 | 工程 | 処理と成果物 |
 | --- | --- |
@@ -44,6 +44,26 @@ PRISM_for_KOPS/
 1. 初回はリポジトリのルートで `bash codes/scripts/setup_environment.sh` を実行し、専用環境とNotebookカーネルを作ります。
 2. 生FITSを観測日の `spec/` に置き、`codes/` から `./prepare_night.py YYMMDD` を実行します。観測ログと当夜設定を確認し、必要に応じて天体の分類やダークの選択を調整します。
 3. CLIでは `./prism_KOPS.py YYMMDD` で01から04まで一括実行できます。工程ごとに確認する場合は各CLIコマンドまたはNotebookを使います。校正結果は `result/`、採否やフィットの確認図は `figures/` にあります。
+
+## 更新方法
+
+クローン済みのリポジトリのルートで、手元の変更を確認してから `main` の更新を取り込みます。
+
+```bash
+git status --short --branch
+git switch main
+git pull --ff-only origin main
+```
+
+`codes/main_param.yaml` だけを手元で編集している場合は、その変更を一時退避して更新できます。
+
+```bash
+git stash push -m "Local PRISM settings" -- codes/main_param.yaml
+git pull --ff-only origin main
+git stash pop
+```
+
+設定に競合が出たら `codes/main_param.yaml` を開き、手元の入出力パスと取り込んだ設定を確認してから保存してください。`codes/uv.lock` が更新されたときは `bash codes/scripts/setup_environment.sh` を再実行します。Notebookを開いたまま更新したときは、カーネルを再起動して先頭のセルから実行します。
 
 - [初めて使う人向けの手順](codes/USAGE_first.md)
 - [工程別の使い方とアルゴリズム](codes/USAGE.md)

@@ -71,13 +71,15 @@ preprocessing:
 
 `prepare_night.py` が作る `workdir/YYMMDD/night_param.yaml` の `preprocessing.master_source` を確認してから01を実行する。
 
-- `auto` は当夜のダークを優先し、適合する当夜分がなければ保管マスターを探す。
+- `auto` は当夜のダークを優先し、適合する当夜分がなければ同梱の `combined/`、保管アーカイブの順で探す。
 - `library` は最初から保管マスターだけでダーク引きする。
 - `local` は当夜のダークだけでダーク引きする。
 
 01のCLIとNotebookは共通してこの当夜設定を読む。Notebookでは `MASTER_SOURCE = None` でYAMLの値を使う。温度未記録の合成版など、保管マスターをファイル単位で選ぶ場合は、当夜設定の `preprocessing.master_library` に `path` と `approved: true` を記入する。相対パスの起点は `main_param.yaml` があるディレクトリ。
 
-通常は当夜の生darkからマスターを作る。品質を確認したマスターFITSを `workdir/master_dark/` にコピーしておくと、当夜に適合するダークがない露出だけ自動で補える。サブディレクトリも検索する。ここへ手動で置く操作を使用承認とする。01で作成した通常合成マスターは別途 `inputs/観測日/` に自動登録する。 配布済みの夜別マスターは `nightly/` にある。
+通常は当夜の生ダークからマスターを作る。当夜分で補えない露出には、`main_param.yaml` の `preprocessing.master_library` に登録した `workdir/master_dark/combined/` の同梱マスターを優先する。同梱マスターは0 °Cで取得したダークから作成した。追加のマスターを直接使う場合はこの一覧を編集する。当夜設定に `master_library` を書くと、その日だけ共通の一覧を置き換える。
+
+通常の保管アーカイブは `master_dark/` とそのサブディレクトリを検索する。品質を確認したマスターを所定のディレクトリに手動で置く操作を使用承認とする。01で作成した通常合成マスターは `inputs/観測日/` に自動登録する。配布済みの夜別マスターは `nightly/` にある。
 
 ```yaml
 preprocessing:
@@ -86,12 +88,12 @@ preprocessing:
   master_archive_update: true  # 01の保存後に個別マスターを自動登録
   master_archive_combine: false  # 01の保存後は自動で観測日をまたいで合成しない
   master_archive_use_combined: true # 条件を満たす合成版を個別保管版より優先
-  master_library:              # 個別に指定する場合のみ
-    - path: ../data/masters/master_dark_900.fits
+  master_library:              # 配布設定では combined/ の13枚を登録
+    - path: ../workdir/master_dark/combined/dark900s.fits
       approved: true
 ```
 
-`auto` は当夜の通常合成、当夜の単独代用（`allow_single: true` の場合）、個別指定した適合マスター、アーカイブの順で選ぶ。アーカイブでは対象日までのデータで作った合成マスターのうち、アーカイブに登録済みで有効な合成元と検出器温度を確認できるものを優先する。該当しなければ個別マスターを新しい順に調べる。配布時の `combined/` にある作成済み画像は確認用で、自動選択には `nightly/` の夜別マスターを使う。同じ観測日内では対象の観測時刻に近い順とする。日付はマスターの `OBSNIGHT`、旧ファイルではFITSの観測日時（MJDまたはUTC日付）で判定する。自動候補は `SPREDUCE=DARKAVG` かつBPM・NVALID付きの2D FITSで、HOLD・REJECTEDや品質検査不合格は飛ばして前の日へ遡る。採用元パスとSHA256は実行記録に残る。`local`ならその日のdarkだけ、`library`なら外部masterだけを使う。`library`で一日分を処理する場合は、その日に必要な露光時間のmasterをすべて用意する。
+`auto` は当夜の通常合成、当夜の単独代用（`allow_single: true` の場合）、`master_library` に登録した適合マスター、アーカイブの順で選ぶ。配布設定の `master_library` が参照するのは `combined/` の13枚。該当するファイルがない場合は、配布済みの `nightly/` を含むアーカイブを探す。アーカイブ内では対象日までのデータで作った合成マスターのうち、有効な合成元と検出器温度を確認できるものを優先し、続いて個別マスターを新しい順に調べる。同じ観測日内では対象の観測時刻に近い順とする。日付はマスターの `OBSNIGHT`、旧ファイルではFITSの観測日時（MJDまたはUTC日付）で判定する。自動候補は `SPREDUCE=DARKAVG` かつBPM・NVALID付きの2D FITSで、HOLD・REJECTEDや品質検査不合格は飛ばして前の日へ遡る。採用元パスとSHA256は実行記録に残る。`local`ならその日のdarkだけ、`library`なら外部masterだけを使う。`library`で一日分を処理する場合は、その日に必要な露光時間のmasterをすべて用意する。
 
 CLIで明示する例:
 
@@ -165,6 +167,6 @@ workdir/261130/
 
 露光時間、画像形状、検出器設定、温度帯が一致するマスターが２枚以上ある組だけを合成する。検出器温度が記録されていないマスターと、元の露出を追跡できない手動保管FITSは、個別に使用する。合成ではNVALIDを各画素の重みにして無効画素を除き、VARにはマスター内とマスター間の散らばりを反映する。
 
-01の保存時にも合成したい場合は `preprocessing.master_archive_combine: true` にする。合成版の優先使用は `preprocessing.master_archive_use_combined` で設定する。合成に使った個別マスターが再処理で置き換わった場合や、合成版が対象日より新しい夜を含む場合は、条件を満たす個別マスターを探す。`--combine` を省略したコマンドは、各日の01成果物から個別マスターの登録を再集計する。
+01の保存時にも合成したい場合は `preprocessing.master_archive_combine: true` にする。アーカイブに登録した合成版の優先使用は `preprocessing.master_archive_use_combined` で設定する。配布設定の `master_library` に登録した合成版は、この設定と独立して選ばれる。合成に使った個別マスターが再処理で置き換わった場合や、合成版が対象日より新しい夜を含む場合は、条件を満たす個別マスターを探す。`--combine` を省略したコマンドは、各日の01成果物から個別マスターの登録を再集計する。
 
 テスト実行などで共有アーカイブの更新を止めるには01 CLIの --no-archive-update または preprocessing.master_archive_update: false を使う。

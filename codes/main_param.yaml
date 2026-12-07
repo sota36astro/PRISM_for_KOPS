@@ -3,9 +3,38 @@
 data_root: ../data
 work_root: ../workdir
 
-# 01 ダーク選択。auto は当夜を優先し、適合するダークがなければライブラリを参照する。
+# 01 ダーク選択。auto は当夜、同梱の combined、保管アーカイブの順で探す。
 preprocessing:
   master_source: auto
+  # 0 °Cで取得した同梱マスター。対応する露光時間の当夜ダークがなければ使う。
+  # パスはこの設定ファイルからの相対パス。保管先を変更する場合はここも確認する。
+  master_library:
+    - path: ../workdir/master_dark/combined/dark5s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark30s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark100s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark200s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark300s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark400s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark500s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark600s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark800s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark900s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark1200s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark1800s.fits
+      approved: true
+    - path: ../workdir/master_dark/combined/dark2000s.fits
+      approved: true
   quality:
     # KOPSの観測例に基づく経験則。ダークの判定領域の中央値が上限を超えたら除外する。
     max_dark_median: 3000  # カウント。null でこの上限を使わない。
