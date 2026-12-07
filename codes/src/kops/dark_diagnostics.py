@@ -38,9 +38,11 @@ def overview_figure(run):
     q = run.cfg.quality
     if q.max_dark_median is not None:
         axes[0, 0].axhline(q.max_dark_median, color='tab:red', ls='--', lw=.9, label='Empirical median limit')
-    if q.reference_enabled and darks:
-        times = np.linspace(max(q.reference_min_exptime+.01, min(float(x.seconds) for x in darks)),
-                            max(float(x.seconds) for x in darks), 200)
+    exposure_times = [float(x.seconds) for x in darks]
+    longest = max(exposure_times, default=0.)
+    if q.reference_enabled and longest > q.reference_min_exptime:
+        first = max(np.nextafter(q.reference_min_exptime, np.inf), min(exposure_times))
+        times = np.linspace(first, longest, 200)
         level = q.reference_slope*times+q.reference_intercept
         axes[0, 0].plot(times, level, c='gray', ls='--', label='Configured empirical reference')
         axes[0, 0].fill_between(times, level*(1-q.reference_tolerance), level*(1+q.reference_tolerance),

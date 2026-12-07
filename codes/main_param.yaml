@@ -9,6 +9,12 @@ preprocessing:
   quality:
     # KOPSの観測例に基づく経験則。ダークの判定領域の中央値が上限を超えたら除外する。
     max_dark_median: 3000  # カウント。null でこの上限を使わない。
+    # 検出器温度0 °Cでの実測値に基づく基準。他の温度で運用する場合は無効化するか係数を変更する。
+    reference_enabled: true
+    reference_slope: 0.53  # カウント / 秒
+    reference_intercept: 263.0  # カウント
+    reference_tolerance: 0.3  # 予測値に対して ±30%
+    reference_min_exptime: 10.0  # 基準式は10秒を超えるダークに適用
   image_quality:
     # 対象天体・標準星・比較灯の生画像とダーク減算後に共通の測定領域。
     # [分散始点, 分散終点, 空間始点, 空間終点]。0始まり、両端を含む。
@@ -84,9 +90,4 @@ observations:
         sample_regions:
           - [51, 1002, 100, 282]
           - [51, 1002, 631, 813]
-        reference_enabled: true
-        reference_slope: 0.55
-        reference_intercept: 200.0
-        reference_tolerance: 0.3
-        reference_min_exptime: 10.0
       residual_limit: 100.0

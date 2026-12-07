@@ -903,7 +903,7 @@ wheels = [
 
 [[package]]
 name = "kops-analysis"
-version = "1.0.0a0"
+version = "1.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "astropy" },

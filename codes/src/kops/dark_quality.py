@@ -19,8 +19,8 @@ class QualityConfig:
     edge_trim: int = 8
     dispersion_trim: int = 8
     reference_enabled: bool = False
-    reference_slope: float = 0.55
-    reference_intercept: float = 200.0
+    reference_slope: float = 0.53
+    reference_intercept: float = 263.0
     reference_tolerance: float = 0.3
     reference_min_exptime: float = 10.0
     sample_regions: list | None = None  # Lower, upper: [disp_first, disp_last, spatial_first, spatial_last]
