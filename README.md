@@ -1,6 +1,6 @@
 # PRISM for KOPS
 
-**Version 1.0**
+**Version 1.0.0 alpha**
 
 *Pipeline for Reduction and Inspection of Spectroscopic Measurements*
 
