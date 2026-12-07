@@ -77,7 +77,7 @@ preprocessing:
 
 01のCLIとNotebookは共通してこの当夜設定を読む。Notebookでは `MASTER_SOURCE = None` でYAMLの値を使う。温度未記録の合成版など、保管マスターをファイル単位で選ぶ場合は、当夜設定の `preprocessing.master_library` に `path` と `approved: true` を記入する。相対パスの起点は `main_param.yaml` があるディレクトリ。
 
-通常は当夜の生darkからマスターを作る。品質を確認したマスターFITSを `workdir/master_dark/` にコピーしておくと、当夜に適合するダークがない露出だけ自動で補える。サブディレクトリも検索する。ここへ手動で置く操作を使用承認とする。01で作成した通常合成マスターは別途 `inputs/観測日/` に自動登録する。
+通常は当夜の生darkからマスターを作る。品質を確認したマスターFITSを `workdir/master_dark/` にコピーしておくと、当夜に適合するダークがない露出だけ自動で補える。サブディレクトリも検索する。ここへ手動で置く操作を使用承認とする。01で作成した通常合成マスターは別途 `inputs/観測日/` に自動登録する。 配布済みの夜別マスターは `nightly/` にある。
 
 ```yaml
 preprocessing:
@@ -91,7 +91,7 @@ preprocessing:
       approved: true
 ```
 
-`auto` は当夜の通常合成、当夜の単独代用（`allow_single: true` の場合）、個別指定した適合マスター、アーカイブの順で選ぶ。アーカイブでは対象日までのデータで作った適合する `master_dark/combined/` のマスターを優先し、続いて個別マスターを新しい順に調べる。同じ観測日内では対象の観測時刻に近い順とする。日付はマスターの `OBSNIGHT`、旧ファイルではFITSの観測日時（MJDまたはUTC日付）で判定する。自動候補は `SPREDUCE=DARKAVG` かつBPM・NVALID付きの2D FITSで、HOLD・REJECTEDや品質検査不合格は飛ばして前の日へ遡る。採用元パスとSHA256は実行記録に残る。`local`ならその日のdarkだけ、`library`なら外部masterだけを使う。`library`で一日分を処理する場合は、その日に必要な露光時間のmasterをすべて用意する。
+`auto` は当夜の通常合成、当夜の単独代用（`allow_single: true` の場合）、個別指定した適合マスター、アーカイブの順で選ぶ。アーカイブでは対象日までのデータで作った合成マスターのうち、アーカイブに登録済みで有効な合成元と検出器温度を確認できるものを優先する。該当しなければ個別マスターを新しい順に調べる。配布時の `combined/` にある作成済み画像は確認用で、自動選択には `nightly/` の夜別マスターを使う。同じ観測日内では対象の観測時刻に近い順とする。日付はマスターの `OBSNIGHT`、旧ファイルではFITSの観測日時（MJDまたはUTC日付）で判定する。自動候補は `SPREDUCE=DARKAVG` かつBPM・NVALID付きの2D FITSで、HOLD・REJECTEDや品質検査不合格は飛ばして前の日へ遡る。採用元パスとSHA256は実行記録に残る。`local`ならその日のdarkだけ、`library`なら外部masterだけを使う。`library`で一日分を処理する場合は、その日に必要な露光時間のmasterをすべて用意する。
 
 CLIで明示する例:
 
