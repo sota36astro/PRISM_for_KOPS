@@ -1,4 +1,4 @@
-"""Notebook previews and paged views of a single wavelength-calibration run."""
+"""Previews and paged views of a single wavelength-calibration run."""
 from pathlib import Path
 
 import numpy as np
@@ -56,3 +56,15 @@ def spectrum_pages(night, results):
             plt.close(fig)
             raise
         yield fig
+
+def save_spectrum_overview(night, results):
+    import matplotlib.pyplot as plt
+
+    paths = []
+    for page, figure in enumerate(spectrum_pages(night, results), 1):
+        try:
+            name = Path('overview')/night.run_id/f'spectra_{page:02d}.png'
+            paths.append(save_review_figure(night, figure, name))
+        finally:
+            plt.close(figure)
+    return paths

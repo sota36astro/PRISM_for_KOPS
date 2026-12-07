@@ -5,7 +5,6 @@ import numpy as np
 from astropy import constants as const, units as u
 from astropy.io import fits
 from numpy.polynomial import Chebyshev
-from specutils.utils.wcs_utils import vac_to_air
 
 
 DEFAULT_DEGREE = 6
@@ -32,6 +31,8 @@ class Reference:
 
 
 def read_calspec(path):
+    from specutils.utils.wcs_utils import vac_to_air
+
     with fits.open(path) as hdus:
         tables = [hdu for hdu in hdus if isinstance(hdu, fits.BinTableHDU)
                   and {'WAVELENGTH', 'FLUX'} <= set(hdu.columns.names)]

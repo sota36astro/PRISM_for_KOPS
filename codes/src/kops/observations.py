@@ -14,7 +14,7 @@ from astropy.io import fits
 import yaml
 
 from . import __version__
-from .products import extraction_path, preprocess_index
+from .products import extraction_path, preprocess_index, product_update
 from .workflow import ExtractionSession
 from .night_inventory import role_from_name, sync_obslog_roles
 
@@ -161,6 +161,14 @@ class NightPlan:
     settings_sources: list[str]
     run_id: str = field(default_factory=lambda: datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8])
 
+    @property
+    def spectrum_dir(self):
+        return self.output_dir/'02_extract'
+
+    @property
+    def records_dir(self):
+        return self.output_dir/'records'/'02_extract'
+
     def to_dict(self):
         return dict(date=self.date, input_dirs=list(map(str, self.input_dirs)), output_dir=str(self.output_dir),
             requested_objects=self.requested_objects, selected_objects=sorted({j['object'] for j in self.jobs}),
@@ -192,6 +200,9 @@ def plan_night(date, objects=None, *, settings_path=DEFAULT_SETTINGS, output_dir
             raise ValueError('Output directory lies inside the read-only data root')
     active_inputs = None
     if work_day in dirs:
+        processed = work_day/'01_preprocess'
+        dirs.insert(dirs.index(work_day), processed)
+        dirs = list(dict.fromkeys(dirs))
         if any((work_day/name).exists() for name in ('.stage01_in_progress.json', '.stage0_in_progress.json')):
             raise ValueError('An incomplete stage 01 save exists; review its run before extraction')
         index_path = preprocess_index(work_day)
@@ -201,10 +212,11 @@ def plan_night(date, objects=None, *, settings_path=DEFAULT_SETTINGS, output_dir
             if index.get('schema_version') != 1 or index.get('stage') != expected_stage or index.get('date') != day:
                 raise ValueError('Invalid stage 01 input index')
             active_inputs = set()
+            expected_parent = work_day if index_path.parent == work_day else processed
             from .io import sha256
             for entry in index['accepted']:
                 path = Path(entry['path']).resolve()
-                if path.parent != work_day.resolve() or not path.is_file() or sha256(path) != entry['sha256']:
+                if path.parent != expected_parent or not path.is_file() or sha256(path) != entry['sha256']:
                     raise ValueError(f'Stage 01 product is missing, changed or outside workdir: {path}')
                 active_inputs.add(path)
     defaults = _merge(settings.get('defaults', {}), night.get('defaults', {}))
@@ -310,7 +322,7 @@ class BatchRecord:
 class ExtractionBatch:
     def __init__(self, plan):
         self.plan = plan
-        self.records = [BatchRecord(job['object'], ExtractionSession(job['configuration'])) for job in plan.jobs]
+        self.records = [BatchRecord(job['object'], ExtractionSession(job['configuration'], nightly=True)) for job in plan.jobs]
         self.manifest = None
 
     def _stage(self, method, eligible, success, progress):
@@ -350,14 +362,16 @@ class ExtractionBatch:
                 record.status, record.error = 'saved', None
             except _ERRORS as exc:
                 record.status, record.error = 'save_failed', f'{type(exc).__name__}: {exc}'
-        self.plan.output_dir.mkdir(parents=True, exist_ok=True)
         if self.manifest is not None:
             self.plan.run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]
-        path = self.plan.output_dir/f'extraction_run_{self.plan.run_id}.json'
+        path = self.plan.records_dir/f'extraction_run_{self.plan.run_id}.json'
         report = dict(schema_version=1, software_version=__version__, plan=self.plan.to_dict(), results=self.summary())
-        with path.open('x') as stream:
-            json.dump(report, stream, indent=2, allow_nan=False)
-            stream.write('\n')
+        with product_update(self.plan.output_dir) as stage:
+            relative = path.relative_to(self.plan.output_dir)
+            (stage/relative.parent).mkdir(parents=True)
+            with (stage/relative).open('x') as stream:
+                json.dump(report, stream, indent=2, allow_nan=False)
+                stream.write('\n')
         self.manifest = path
         return path
 
@@ -368,7 +382,9 @@ class ExtractionBatch:
             if spectrum is None or record.error is not None:
                 continue
             source = Path(record.session.configuration['input'])
-            product = extraction_path(self.plan.output_dir, source.stem, allow_legacy=True)
+            product = extraction_path(self.plan.spectrum_dir, source.stem)
+            if not product.is_file():
+                product = extraction_path(self.plan.output_dir, source.stem, allow_legacy=True)
             if not product.is_file():
                 missing.append(str(product))
                 continue
@@ -390,8 +406,8 @@ def run_night(plan, *, make_plot=True, stage=None):
     batch = ExtractionBatch(plan)
     if stage is None:
         stage = lambda label: iter
-    batch.load_inputs(progress=stage('入力読み込み'))
-    batch.fit_traces(progress=stage('トレース推定'))
-    batch.extract_spectra(progress=stage('一次元抽出'))
-    batch.save(make_plot=make_plot, progress=stage('成果物の保存'))
+    batch.load_inputs(progress=stage('Reading input images'))
+    batch.fit_traces(progress=stage('Fitting spectral traces'))
+    batch.extract_spectra(progress=stage('Extracting 1D spectra'))
+    batch.save(make_plot=make_plot, progress=stage('Saving spectra and diagnostics'))
     return batch

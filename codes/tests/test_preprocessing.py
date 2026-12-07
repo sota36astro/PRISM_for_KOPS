@@ -72,13 +72,37 @@ def test_edges_ignore_bright_slit_and_hold_global_background(layout):
     assert r.results[0]['residual_stats']['upper_median']==20
     assert r.results[1]['output'].endswith('star_d2.fits')
     r.save(diagnostics=False)
-    assert (out/'star_d1.fits').exists() and not (out/'star_d2.fits').exists()
+    assert (out/'01_preprocess'/'star_d1.fits').exists() and not (out/'01_preprocess'/'star_d2.fits').exists()
     assert (r.run_dir/'quarantine/star_d2.fits').exists()
-    with fits.open(out/'star_d1.fits') as h:
+    with fits.open(out/'01_preprocess'/'star_d1.fits') as h:
         assert len(h)==1 and h[0].header['SPREDUCE']=='DARKSUB'
         assert not h[0].header['BKGHIGH']
     assert all(sha256(p)==value for p,value in originals.items())
     assert r.compare_saved()['same_as_saved_cli'] is True
+
+
+def test_non_dark_images_use_their_own_sampling_rectangles(layout):
+    settings, data, _ = layout
+    dark = np.full((32, 40), 365.)
+    dark[8:12, 5:31] = 2000.
+    dark[20:24, 5:31] = 2000.
+    for n in range(1, 4):
+        raw(data, n, dark)
+    image = np.full((32, 40), 385.)
+    image[8:12, 5:31] = 2150.
+    image[20:24, 5:31] = 2025.
+    for n, obj in enumerate(('star', 'HR718', 'He+Ar'), 4):
+        raw(data, n, image, obj=obj)
+    run = prepare(settings, image_quality={'sample_regions': [[5, 30, 8, 11], [5, 30, 20, 23]]})
+
+    assert all(row['accepted'] and row['median'] == 365 for row in run.dark_records.values())
+    assert {row['role'] for row in run.results} == {'science', 'standard', 'lamp'}
+    for row in run.results:
+        assert row['status'] == 'held'
+        assert row['raw_stats']['lower_median'] == 2150
+        assert row['raw_stats']['upper_median'] == 2025
+        assert row['residual_stats']['lower_median'] == 150
+        assert row['residual_stats']['upper_median'] == 25
 
 
 def test_master_pixel_clipping_hot_pixels_variance_and_loader(layout):
@@ -98,7 +122,7 @@ def test_master_pixel_clipping_hot_pixels_variance_and_loader(layout):
     assert m.dq[9,9]&2 and np.isnan(m.data[9,9])
     assert np.isfinite(m.variance[10,10]) and m.variance[10,10]>=0
     r.save(diagnostics=False)
-    frame=load_dark_subtracted(out/'star_d.fits')
+    frame=load_dark_subtracted(out/'01_preprocess'/'star_d.fits')
     assert frame.quality_known and frame.mask[9,9]
     assert not frame.mask[4,4] and frame.data[4,4]==20
     assert frame.variance is None  # Master variance is not total science variance.
@@ -109,8 +133,8 @@ def test_unsigned_scaling_is_not_applied_twice(layout):
     for n in range(1,4):raw(data,n,365,dtype=np.uint16)
     raw(data,4,382,obj='star',dtype=np.uint16)
     r=prepare(settings);r.save(diagnostics=False)
-    np.testing.assert_equal(fits.getdata(out/'star_d.fits'),17)
-    assert 'BZERO' not in fits.getheader(out/'star_d.fits')
+    np.testing.assert_equal(fits.getdata(out/'01_preprocess'/'star_d.fits'),17)
+    assert 'BZERO' not in fits.getheader(out/'01_preprocess'/'star_d.fits')
     np.testing.assert_equal(fits.getdata(r.masters[0].path),365)
 
 
@@ -159,10 +183,35 @@ def test_archive_fills_only_missing_exposures_and_skips_ineligible_masters(layou
     archived = [m for m in run.masters if m.source_kind == 'archive']
     assert len(archived) == 1 and archived[0].sources[0]['path'] == winner['path']
     run.save(diagnostics=False)
-    assert fits.getheader(out/'star_d1.fits')['DARKNITE'] == '261127'
-    assert load_dark_subtracted(out/'star_d1.fits').quality_known
+    assert fits.getheader(out/'01_preprocess'/'star_d1.fits')['DARKNITE'] == '261127'
+    assert load_dark_subtracted(out/'01_preprocess'/'star_d1.fits').quality_known
     assert len([e for e in run.library_errors if e['path'].endswith('no_quality.fits')]) == 1
     assert prepare(settings, master_source='local').results[1]['status'] == 'failed'
+
+
+def test_empirical_median_limit_rejects_alternating_high_darks(layout):
+    settings, data, _ = layout
+    for n, level in enumerate((6200, 2999, 6400, 3000, 6600, 3000), 1):
+        raw(data, n, level, seconds=2000)
+    run = prepare(settings, quality=dict(max_dark_median=3000, reference_enabled=False))
+    assert [row['reason'] for row in run.dark_records.values()] == ['dark_median_above_limit', 'accepted'] * 3
+    master, = run.masters
+    assert master.header['NCOMBINE'] == 3
+    assert master.header['DARKLIM'] == 3000 and np.all(master.data <= 3000)
+
+
+def test_archive_skips_master_over_empirical_median_limit(layout):
+    settings, data, out = layout
+    raw(data, 1, 1450, obj='star', seconds=2000)
+    archive = out.parent/'master_dark'
+    archive.mkdir(parents=True)
+    older = external(archive/'older.fits', seconds=2000, level=1400, extra={'OBSNIGHT': '261128'})
+    newer = external(archive/'newer.fits', seconds=2000, level=3900, extra={'OBSNIGHT': '261129'})
+    run = prepare(settings, quality=dict(max_dark_median=3000, reference_enabled=False))
+    assert run.results[0]['status'] == 'reduced'
+    assert run.masters[0].sources[0]['path'] == older['path']
+    assert any(error['path'] == newer['path'] and 'max_dark_median' in error['error']
+               for error in run.library_errors)
 
 
 def test_archive_replaces_rejected_nightly_dark_and_respects_work_root(layout, tmp_path):
@@ -190,7 +239,7 @@ def test_external_only_without_local_darks(layout,tmp_path):
     r=prepare(settings,master_source='library',master_library=[external(tmp_path/'approved.fits')])
     assert not r.groups and r.results[0]['status']=='reduced'
     r.save(diagnostics=False)
-    assert load_dark_subtracted(out/'star_d.fits').quality_known
+    assert load_dark_subtracted(out/'01_preprocess'/'star_d.fits').quality_known
     assert r.results[0]['notes']  # Temperature / absent settings remain unverified.
 
 
@@ -215,7 +264,7 @@ def test_plain_external_master_requires_explicit_quality_opt_in(layout,tmp_path)
     entry['allow_unknown_quality']=True
     r=prepare(settings,master_source='library',master_library=[entry]);r.save(diagnostics=False)
     assert r.results[0]['master_source']=='library'
-    frame=load_dark_subtracted(out/'star_d.fits')
+    frame=load_dark_subtracted(out/'01_preprocess'/'star_d.fits')
     assert not frame.quality_known
     assert np.all(frame.data==20)
 
@@ -253,7 +302,7 @@ def test_stage02_authoritative_index_blocks_legacy_rejected_images(layout):
     plan=plan_night('261130',settings_path=settings)
     assert [Path(j['input']).name for j in plan.jobs]==['star_d2.fits']
     assert any(row['reason']=='excluded_by_stage01_index' for row in plan.ignored)
-    with fits.open(out/'star_d2.fits',mode='update') as h:h[0].data[0,0]+=1
+    with fits.open(out/'01_preprocess'/'star_d2.fits',mode='update') as h:h[0].data[0,0]+=1
     with pytest.raises(ValueError,match='missing, changed'):
         plan_night('261130',settings_path=settings)
 
@@ -272,16 +321,16 @@ def test_rerun_replaces_darksub_and_refreshes_index(layout):
     for n in range(1,4):raw(data,n)
     star=raw(data,4,385,obj='star')
     r=prepare(settings);r.save(diagnostics=False)
-    original=sha256(out/'star_d.fits')
+    original=sha256(out/'01_preprocess'/'star_d.fits')
     with fits.open(star, mode='update') as hd:
         hd[0].data[:] = 390
     r2=prepare(settings);r2.save(diagnostics=False)
-    assert sha256(out/'star_d.fits') != original
-    np.testing.assert_equal(fits.getdata(out/'star_d.fits'), 25)
+    assert sha256(out/'01_preprocess'/'star_d.fits') != original
+    np.testing.assert_equal(fits.getdata(out/'01_preprocess'/'star_d.fits'), 25)
     r2.save(diagnostics=False)  # rerun the notebook save cell
-    assert json.loads((out/'stage01_index.json').read_text())['manifest'] == str(r2.manifest)
+    assert json.loads((out/'records'/'01_preprocess'/'stage01_index.json').read_text())['manifest'] == str(r2.manifest)
     r3=prepare(settings, image_decisions={star.name:'exclude'});r3.save(diagnostics=False)
-    ix=json.loads((out/'stage01_index.json').read_text())
+    ix=json.loads((out/'records'/'01_preprocess'/'stage01_index.json').read_text())
     assert ix['accepted']==[] and ix['excluded'][0]['status']=='held'
     assert (r3.run_dir/'quarantine/star_d.fits').is_file()
 
@@ -293,11 +342,19 @@ def test_legacy_preprocess_index_and_new_index_precedence(layout):
     star = raw(data, 4, 385, obj='star')
     first = prepare(settings)
     first.save(diagnostics=False)
-    current = out/'stage01_index.json'
+    current = out/'records'/'01_preprocess'/'stage01_index.json'
     index = json.loads(current.read_text())
-    assert index['stage'] == 1 and first.run_dir.parent.name == 'stage01_runs'
+    assert index['stage'] == 1 and first.run_dir.parent == out/'records'/'01_preprocess'
+    from shutil import copyfile
     old = out/'stage0_index.json'
-    old.write_text(json.dumps(dict(index, stage=0)))
+    for master in first.masters:
+        copyfile(master.path, out/master.path.name)
+    accepted = []
+    for row in index['accepted']:
+        source = Path(row['path'])
+        copied = copyfile(source, out/source.name)
+        accepted.append(dict(row, path=str(copied)))
+    old.write_text(json.dumps(dict(index, stage=0, accepted=accepted)))
     current.unlink()
     assert len(plan_night('261130', settings_path=settings).jobs) == 1
     assert prepare(settings).compare_saved()['same_as_saved_cli']
@@ -333,7 +390,7 @@ def test_dark_only_night_can_prepare_master_library(layout):
     for n in range(1,4):raw(data,n)
     r=prepare(settings);r.save(diagnostics=False)
     assert len(r.masters)==1 and r.masters[0].path.exists()
-    assert not (out/'stage01_index.json').exists()
+    assert not (out/'records'/'01_preprocess'/'stage01_index.json').exists()
 
 
 def test_changed_raw_input_is_rejected_before_any_save(layout):
@@ -392,7 +449,7 @@ def test_external_variance_is_not_relabelled_as_variance_of_mean(layout,tmp_path
         h.append(v)
     r=prepare(settings,master_source='library',master_library=[entry]);r.save(diagnostics=False)
     assert fits.getheader(r.masters[0].path,'VAR')['VARTYPE']=='SAMPLE_VARIANCE'
-    assert load_dark_subtracted(out/'star_d.fits').variance is None
+    assert load_dark_subtracted(out/'01_preprocess'/'star_d.fits').variance is None
 
 
 def test_cli_interactive_review_can_adopt_a_held_frame(layout,monkeypatch,capsys):
@@ -408,12 +465,14 @@ def test_cli_interactive_review_can_adopt_a_held_frame(layout,monkeypatch,capsys
     monkeypatch.setattr('builtins.input',lambda prompt:next(answers))
     assert main(['261130','--settings',str(settings),'--review','--no-plot'])==0
     terminal = capsys.readouterr()
-    assert 'ダーク引き・保存' in terminal.out and '減算後のslit外' not in terminal.out
+    assert 'Dark subtracted and saved' in terminal.out and 'Residual outside slit' not in terminal.out
+    assert 'Example: spec261130-0001.fits=exclude, spec261130-0002.fits=include' in terminal.out
+    assert 'Example: spec261130-0004.fits=exclude, spec261130-0005.fits=include' in terminal.out
     log = (out/'KOPS_reduction_261130.log').read_text()
-    assert '減算後のslit外' in log and bad.name+'=include' in log
-    header=fits.getheader(out/'star_d2.fits')
+    assert 'Residual outside slit' in log and bad.name+'=include' in log
+    header=fits.getheader(out/'01_preprocess'/'star_d2.fits')
     assert header['BKGHIGH'] and header['QCSTATE']=='REVIEW_REQUIRED'
-    index=json.loads((out/'stage01_index.json').read_text())
+    index=json.loads((out/'records'/'01_preprocess'/'stage01_index.json').read_text())
     assert len(index['accepted'])==2
 
 
@@ -440,7 +499,7 @@ def test_prepared_object_labels_drive_both_stages(layout):
     settings = old_settings.with_name('main_param.yaml')
     old_settings.rename(settings.with_name('default_param.yaml'))
     settings.write_text("objects:\n  target: {role: science}\n")
-    script = Path(__file__).resolve().parents[1]/'scripts/prepare_night.py'
+    script = Path(__file__).resolve().parents[1]/'prepare_night.py'
     def inventory():
         subprocess.run([sys.executable, str(script), '261130', '--settings', str(settings)], check=True)
     def rows():
@@ -473,7 +532,7 @@ def test_prepared_object_labels_drive_both_stages(layout):
     assert list(rows()[0]) == ['filename','object','role','exptime_s','utc','mjd','status','detail','sha256']
     roles = {r['object']: r['role'] for r in rows()}
     assert roles == {'Shutter':'dark', 'Ref':'standard', 'Target':'science', 'Tube':'lamp','Nova':'science'}
-    assert (out/'Tube_d.fits').exists() and not (out/'Shutter_d1.fits').exists()
+    assert (out/'01_preprocess'/'Tube_d.fits').exists() and not (out/'01_preprocess'/'Shutter_d1.fits').exists()
     labelled = night.read_text()
     inventory()
     assert 'role' not in rows()[0]
@@ -482,17 +541,17 @@ def test_prepared_object_labels_drive_both_stages(layout):
     night.write_text(night.read_text().replace('"Nova":\n    role: science', '"Nova":\n    role: lamp'))
     assert extract(args) == 0
     assert {r['object']: r['role'] for r in rows()}['Nova'] == 'lamp'
-    assert fits.getheader(out/'Ref_d_a.fits')['KOPSROLE'] == 'standard'
-    assert fits.getheader(out/'Target_d_a.fits')['KOPSROLE'] == 'science'
-    assert not list(out.glob('Tube*_a.fits')) and not list(out.glob('Nova*_a.fits'))
+    assert fits.getheader(out/'02_extract'/'Ref_d_a.fits')['KOPSROLE'] == 'standard'
+    assert fits.getheader(out/'02_extract'/'Target_d_a.fits')['KOPSROLE'] == 'science'
+    assert not list((out/'02_extract').glob('Tube*_a.fits')) and not list((out/'02_extract').glob('Nova*_a.fits'))
 
 
 def test_automatic_night_roles():
     from kops.night_inventory import role_from_name
 
-    expected = {'myHElamp':'lamp', 'long_DaRk_1':'dark', 'hr718':'standard',
+    expected = {'He+Ar':'lamp', 'myHElamp':'science', 'long_DaRk_1':'dark', 'hr718':'standard',
                 'hD338808':'standard', 'BD+28':'standard', 'XHD12':'science',
-                'Feige34':'science', 'V488Sge':'science'}
+                'Feige34':'standard', 'V488Sge':'science'}
     proposed = {name: role_from_name(name) for name in expected}
     assert proposed == expected
 
@@ -546,12 +605,99 @@ def test_automatic_archive_coadds_nightly_masters_once_and_falls_back_for_older_
     assert second.archive_summary['masters'] == 0
     assert sha256(aggregate) == preserved
 
-    # A new run with the default mode cannot select the previously generated
-    # aggregate, even when it is dated to the exact night in question.
-    individual = PreprocessingRun(next_date, settings_path=settings)
+    individual = PreprocessingRun(next_date, settings_path=settings,
+                                  options={'master_archive_use_combined': False})
     individual.scan()
     individual.assess_darks()
     individual.build_masters()
     current = individual._archive_for(second.exposures[0])
     assert current.header['NCOMBINE'] == 6
     assert Path(current.sources[0]['path']).is_relative_to(archive/'inputs')
+
+
+def test_manual_archive_combine_and_prefer_current_combined_master(layout, capsys):
+    from kops.dark_archive_cli import main
+
+    settings, data, out = layout
+    for date, day, level, temperature in [
+        ('2026-11-30', '261130', 360., -70.),
+        ('2026-12-01', '261201', 370., -70.),
+        ('2026-12-02', '261202', 380., None),
+    ]:
+        folder = data.parent/day
+        folder.mkdir(exist_ok=True)
+        mjd = Time(f'{date}T12:00:00').mjd
+        header = {'DATE_UT': date.replace('-', '/')}
+        if temperature is not None:
+            header['CCD-TEMP'] = temperature
+        for n in range(1, 5):
+            raw(folder, n, level, extra=header | {'MJD': mjd+n/86400})
+        night = PreprocessingRun(day, settings_path=settings, options={'master_archive_update': True})
+        night.build_masters()
+        night.save(diagnostics=False)
+
+    archive = out.parent/'master_dark'
+    assert not list((archive/'combined').glob('*.fits'))
+    assert main(['261204', '--settings', str(settings), '--combine']) == 0
+    assert 'アーカイブ合成版 1 種類 / 検出器温度なし 1 枚' in capsys.readouterr().out
+
+    science_date = '261203'
+    science_dir = data.parent/science_date
+    science_dir.mkdir()
+    raw(science_dir, 1, 390., obj='star', extra={'DATE_UT': '2026/12/03',
+                                                  'MJD': Time('2026-12-03T12:00:00').mjd})
+    def reduce():
+        run = PreprocessingRun(science_date, settings_path=settings)
+        run.build_masters()
+        run.reduce_images()
+        return run.masters[-1]
+
+    selected = reduce()
+    assert selected.header['NCOMBINE'] == 8
+    assert Path(selected.sources[0]['path']).is_relative_to(archive/'combined')
+
+    index = archive/'master_archive_index.json'
+    catalog = json.loads(index.read_text())
+    catalog['sources'] = [row for row in catalog['sources'] if row['night'] != '261130']
+    index.write_text(json.dumps(catalog))
+    fallback = reduce()
+    assert fallback.header['NCOMBINE'] == 4 and fallback.header['OBSNIGHT'] == '261202'
+    assert Path(fallback.sources[0]['path']).is_relative_to(archive/'inputs')
+
+
+def test_prepared_night_can_choose_archive_over_local_dark(layout):
+    import subprocess
+    import sys
+    from kops.dark_cli import main
+
+    old_settings, data, out = layout
+    settings = old_settings.with_name('main_param.yaml')
+    old_settings.rename(settings.with_name('default_param.yaml'))
+    settings.write_text('{}\n')
+    for n in range(1, 4):
+        raw(data, n, level=365.)
+    raw(data, 4, 385., obj='star')
+    archive = out.parent/'master_dark'
+    archive.mkdir(parents=True)
+    external(archive/'older.fits', level=360., extra={'OBSNIGHT': '261129'})
+    script = Path(__file__).resolve().parents[1]/'prepare_night.py'
+    args = ['261130', '--settings', str(settings)]
+    subprocess.run([sys.executable, str(script), *args], check=True)
+    night = out/'night_param.yaml'
+    config = yaml.safe_load(night.read_text())
+    assert config['preprocessing']['master_source'] == 'auto'
+
+    product = out/'01_preprocess'/'star_d.fits'
+    assert main([*args, '--no-plot']) == 0
+    assert fits.getheader(product)['DARKSRC'] == 'local_group'
+    np.testing.assert_array_equal(fits.getdata(product), 20.)
+
+    config['preprocessing']['master_source'] = 'library'
+    night.write_text(yaml.safe_dump(config))
+    assert main([*args, '--no-plot']) == 0
+    assert fits.getheader(product)['DARKSRC'] == 'archive'
+    np.testing.assert_array_equal(fits.getdata(product), 25.)
+
+    notebook_run = prepare(settings)
+    assert notebook_run.cfg.master_source == 'library'
+    assert notebook_run.compare_saved()['same_as_saved_cli'] is True

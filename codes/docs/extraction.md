@@ -13,17 +13,16 @@
 開発先で以下を実行する。
 
 ```bash
-uv run --locked --all-extras python scripts/extract_1d.py --config configs/extract_j00191270.yaml
-uv run --locked --all-extras python scripts/extract_1d.py --config configs/extract_hr718.yaml
-uv run --locked --all-extras python scripts/extract_1d.py --config configs/extract_hear.yaml
+uv run --locked --all-extras python extract_1d.py --config configs/extract_j00191270.yaml
+uv run --locked --all-extras python extract_1d.py --config configs/extract_hr718.yaml
 ```
 
-比較灯の例は、最初のコマンドで保存した対象星のtraceを読み込む。標準星の位置で比較灯を抽出する場合は、標準星のtraceと別の出力先を指定した設定を用意する。比較灯から点源のtraceを自動検出しない。
+比較灯を単画像モードで抽出する場合は、対応する天体の保存トレースを `trace_from` に指定し、`role: arc` と `extraction.background_subtract: false` を設定する。通常の日付単位の波長校正では03が比較灯を抽出する。
 
 別の露出・出力先で実行する例は次のとおり。既存の解析成果物は既定で上書きする。
 
 ```bash
-uv run --locked --all-extras python scripts/extract_1d.py \
+uv run --locked --all-extras python extract_1d.py \
   --config configs/extract_j00191270.yaml \
   --input /home/sotagoto/iriki/KOspec/J00191270/261130/spec/J00191270_d3.fits \
   --output-dir test_outputs/my_extraction
@@ -103,6 +102,6 @@ uv run --locked --all-extras python -m pytest -q
 
 2026年12月2日のFitTrace導入後の環境では26件が成功。うち2件はローカルのIRAF抽出との回帰比較で、データのない環境ではskipする。一次元抽出Notebookは新しいJupyterカーネルで全セルを実行し、初期設定のNET_COUNTSとDQがCLIに一致すること、図が表示されることを確認した。
 
-FitTraceでは対象星の2・3露出目、標準星3露出、比較灯を抽出した。対象星の1露出目は高背景でtraceが不安定となり停止した。異常にdarkが高い画像は前段のdark処理で除外する方針とする。標準星2露出目の3列は背景画素不足等でNaNとなり、QAに記録した。詳細は[移行の検証結果](specreduce_validation.md)を参照。
+FitTraceでは対象星の2・3露出目、標準星3露出、比較灯を抽出した。対象星の1露出目は高背景でtraceが不安定となり停止した。異常にdarkが高い画像は前段のdark処理で除外する方針とする。標準星2露出目の3列は背景画素不足等でNaNとなり、QAに記録した。
 
 この基本版では最適抽出、アパーチャ内の宇宙線の自動除去、trace位置誤差・較正誤差などの全系統誤差の伝播は行っていない。孤立したスパイクは診断で確認する。波長校正・強度校正・複数露出の合成は次段階で追加する。

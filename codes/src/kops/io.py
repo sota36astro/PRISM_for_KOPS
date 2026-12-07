@@ -134,7 +134,7 @@ def load_trace(path, shape, *, dispersion_axis=None):
 
 
 def write_products(spectrum: Spectrum, output_dir, *, trace_config=None,
-                   configuration=None, make_plot=True, frame=None):
+                   configuration=None, make_plot=True, frame=None, nightly=False):
     """Save a native 1D FITS table plus reusable trace, provenance and diagnostic.
 
     Successful reruns replace the previous products. Metadata describes unknown
@@ -147,10 +147,13 @@ def write_products(spectrum: Spectrum, output_dir, *, trace_config=None,
         if output_dir == protected or protected in output_dir.parents:
             raise ValueError('Output directory lies inside the read-only test-data root')
     stem = Path(spectrum.metadata.get('source', 'spectrum')).stem
-    paths = dict(spectrum=extraction_path(output_dir, stem), trace=output_dir/f'{stem}_trace.json',
-                 qa=output_dir/f'{stem}_qa.json')
+    spectra = output_dir/'02_extract' if nightly else output_dir
+    records = output_dir/'records'/'02_extract' if nightly else output_dir
+    figures = output_dir/'figures'/'02_extract' if nightly else output_dir
+    paths = dict(spectrum=extraction_path(spectra, stem), trace=records/f'{stem}_trace.json',
+                 qa=records/f'{stem}_qa.json')
     if make_plot:
-        paths['diagnostic'] = output_dir/f'{stem}_diagnostics.png'
+        paths['diagnostic'] = figures/f'{stem}_diagnostics.png'
     unit = spectrum.metadata.get('unit', 'count')
     cols = [fits.Column(name='PIXEL', format='J', array=spectrum.pixel)]
     for name, value, tunit in [
@@ -206,17 +209,20 @@ def write_products(spectrum: Spectrum, output_dir, *, trace_config=None,
         fig = extraction_figure(spectrum, frame=frame)
     try:
         with product_update(output_dir) as stage:
-            fits.HDUList([primary, table, definitions]).writeto(stage/paths['spectrum'].name, checksum=True)
-            with (stage/paths['trace'].name).open('w') as stream:
+            staged = {key: stage/path.relative_to(output_dir) for key, path in paths.items()}
+            for path in staged.values():
+                path.parent.mkdir(parents=True, exist_ok=True)
+            fits.HDUList([primary, table, definitions]).writeto(staged['spectrum'], checksum=True)
+            with staged['trace'].open('w') as stream:
                 json.dump(dict(schema_version=1, trace=spectrum.trace.to_dict(),
                                source=spectrum.metadata.get('source'),
                                source_sha256=spectrum.metadata.get('source_sha256'),
                                dispersion_axis_fits=spectrum.metadata.get('dispersion_axis_fits')),
                           stream, indent=2, allow_nan=False)
-            with (stage/paths['qa'].name).open('w') as stream:
+            with staged['qa'].open('w') as stream:
                 json.dump(report, stream, indent=2, allow_nan=False)
             if fig is not None:
-                fig.savefig(stage/paths['diagnostic'].name, dpi=150)
+                fig.savefig(staged['diagnostic'], dpi=150)
     finally:
         if fig is not None:
             import matplotlib.pyplot as plt

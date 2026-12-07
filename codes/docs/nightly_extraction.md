@@ -17,9 +17,9 @@ KOPS 0.3.0 / 2026年12月2日
 | `objects` | 空 | FITS OBJECTごとのrole・trace・背景等の上書き |
 | `observations` | 空 | 日付ごとの入力先・除外画像・共通設定・天体設定 |
 
-読み込み順は `codes/default_param.yaml` → `codes/main_param.yaml` → `workdir/日付/night_param.yaml`。旧レイアウトは `--settings codes/pipeline.yaml` を明示したときに利用できる。
+読み込み順は `codes/default_param.yaml` → `codes/main_param.yaml` → `workdir/日付/night_param.yaml`。別の設定を使う場合は `--settings` に設定ファイルのパスを指定する。
 
-選択対象は指定日の直下にある、primary HDUが2Dで `SPREDUCE=DARKSUB` のFITS。`workdir/日付`を先に探し、次に`data/日付/spec`を探す。同名の処理済み画像はworkdirを優先し、重複を実行記録へ残す。再帰検索はしない。生画像、master dark、一次元化済み画像等は対象外。空のOBJECTは自動でファイル名から推測しない。
+選択対象はprimary HDUが2Dで `SPREDUCE=DARKSUB` のFITS。`workdir/日付/01_preprocess`、旧配置の `workdir/日付`、`data/日付/spec` の順に探す。同名の処理済み画像はworkdirを優先し、重複を実行記録へ残す。再帰検索はしない。生画像、master dark、一次元化済み画像等は対象外。空のOBJECTは自動でファイル名から推測しない。
 
 観測日はフォルダ名で選ぶ。現在の入力の`DATE`は処理日なので、観測日の判定には使わない。日付は `261130`、`20261130`、`2026-11-30`の形式を受け付け、配置はすべて`261130`へ正規化する。
 
@@ -36,7 +36,7 @@ uv run --project codes --locked --all-extras kops-extract 261130 --objects J0019
 uv run --project codes --locked --all-extras kops-extract 261130 --list
 ```
 
-`codes`内からなら `uv run --locked --all-extras python scripts/extract_1d.py 261130` でも同じ処理になる。
+`codes`内からなら `uv run --locked --all-extras python extract_1d.py 261130` でも同じ処理になる。
 
 天体名はFITSの`OBJECT`に対して完全一致で選び、大文字・小文字と前後の空白を区別しない。指定しなければ標準星を含む全science/standard画像。指定した天体の全露出を選び、露出合成は行わない。存在しない天体を指定した場合は一覧を示して処理前に停止する。候補確認には`--list`を使う。
 
@@ -76,12 +76,7 @@ observations:
 
 優先順位は、共通defaults、日付別defaults、天体別設定、Notebookの明示的な共通上書き。天体設定は共通`objects`とその日付の`objects`を統合する。保存traceを天体に指定した場合は、継承したtrace推定設定を置き換える。位置の自動合わせは行わないため、別天体・別露出への流用は確認が必要。
 
-比較灯は画像内の天体を自動traceする対象ではない。`role: arc`や比較灯を示すヘッダー・名称で識別し、日付バッチの自動traceから除外する。対応する天体の保存traceを指定した、既存の単画像設定で抽出する。
-
-```bash
-uv run --project codes --locked --all-extras python codes/scripts/extract_1d.py \
-  --config codes/configs/extract_hear.yaml
-```
+日付バッチでは対象と標準星を一次元化し、比較灯は03の波長校正で各露出のトレースを使って抽出する。比較灯だけを抽出する手順は[単画像モード](extraction.md#起動)を参照。
 
 従来の `--config` による単画像モードも維持する。日付モードと同時には指定しない。
 
@@ -107,15 +102,17 @@ CLIとNotebookは `ExtractionSession` と `ExtractionBatch` から同じ処理�
 
 ```text
 workdir/261130/
-├── dark減算済みの画像やmaster品質情報（前段で配置）
-├── J00191270_d2_a.fits
-├── J00191270_d2_trace.json
-├── J00191270_d2_qa.json
-├── J00191270_d2_diagnostics.png
-├── HR718_d2_a.fits
-├── HR718_d2_trace.json
-├── He+Ar_d_a.fits
-└── extraction_run_日時_識別子.json
+├── 01_preprocess/                   # ダーク減算済みのFITS
+├── 02_extract/
+│   ├── J00191270_d2_a.fits
+│   └── HR718_d2_a.fits
+├── figures/02_extract/
+│   ├── J00191270_d2_diagnostics.png
+│   └── trace_failures/
+└── records/02_extract/
+    ├── J00191270_d2_trace.json
+    ├── J00191270_d2_qa.json
+    └── extraction_run_日時_識別子.json
 ```
 
 名前には入力FITSのbasenameを使い、天体サブディレクトリを作らない。実行記録に日付、入力元、指定天体、選択・除外、各画像の状態・理由・成果物を保存する。標準星・対象星・比較灯を同じ観測日のファイルとして参照できる。

@@ -25,6 +25,7 @@ class QualityConfig:
     reference_min_exptime: float = 10.0
     sample_regions: list | None = None  # Lower, upper: [disp_first, disp_last, spatial_first, spatial_last]
     input_mask: str = ''
+    max_dark_median: float | None = None
     image_sigma: float = 5.0
     image_floor: float = 10.0
     min_image_frames: int = 3
@@ -45,6 +46,8 @@ class QualityConfig:
             raise ValueError('stat_mode must be edges/full; spatial_axis must be 0 or 1')
         if self.edge_rows < 1 or self.edge_trim < 0 or self.dispersion_trim < 0:
             raise ValueError('Invalid slit-free edge region dimensions')
+        if self.max_dark_median is not None and (not np.isfinite(self.max_dark_median) or self.max_dark_median <= 0):
+            raise ValueError('max_dark_median must be positive and finite, or null')
         if not (0 < self.reference_tolerance < 1) or self.reference_min_exptime < 0:
             raise ValueError('Invalid empirical reference range')
         if not all(np.isfinite(x) for x in (self.reference_slope, self.reference_intercept,
@@ -134,7 +137,7 @@ def edge_masks(shape, cfg):
 
 
 def assess_images(darks, cfg):
-    """Apply an optional instrument reference, then the original median/MAD test."""
+    """Apply optional absolute limits before comparing a pool by median/MAD."""
     pools = {}
     records = {}
     for items in darks.values():
@@ -152,9 +155,11 @@ def assess_images(darks, cfg):
                           reason='pending' if fraction >= cfg.min_valid_fraction else 'too_few_finite_pixels')
             record.update(theoretical_dark=theoretical, theoretical_lower=lower,
                           theoretical_upper=upper)
-            # An instrument-specific empirical reference, not a universal dark-current law.
-            if cfg.reference_enabled and float(item.seconds) > cfg.reference_min_exptime and record['accepted'] and not lower <= value <= upper:
-                record.update(accepted=False, reason='reference_level_outlier')
+            if record['accepted']:
+                if cfg.max_dark_median is not None and value > cfg.max_dark_median:
+                    record.update(accepted=False, reason='dark_median_above_limit')
+                elif cfg.reference_enabled and float(item.seconds) > cfg.reference_min_exptime and not lower <= value <= upper:
+                    record.update(accepted=False, reason='reference_level_outlier')
             records[item.path] = record
             pools.setdefault((item.seconds, item.settings, item.shape), []).append(item)
     for items in pools.values():

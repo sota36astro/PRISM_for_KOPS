@@ -43,7 +43,7 @@ uv run --locked --all-extras jupyter lab notebooks/02_extract_1d.ipynb
 ## CLI とテストも同じ環境を使う
 
 ```bash
-uv run --locked --all-extras python scripts/extract_1d.py --config configs/extract_j00191270.yaml
+uv run --locked --all-extras python extract_1d.py --config configs/extract_j00191270.yaml
 uv run --locked --all-extras python -m pytest -q
 ```
 

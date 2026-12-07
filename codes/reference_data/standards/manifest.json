@@ -1,0 +1,3643 @@
+{
+  "catalog_snapshot_date": "2026-12-06",
+  "metadata_catalogs": {
+    "ESO": "https://www.eso.org/sci/observing/tools/standards/spectra/stanlis.html",
+    "CALSPEC": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+  },
+  "stars": [
+    {
+      "name": "HR9087",
+      "aliases": [],
+      "ra_j2000": "00:01:49.42",
+      "dec_j2000": "-03:01:39.0",
+      "ra_deg": 0.4559166667,
+      "dec_deg": -3.0275,
+      "V_mag": 5.12,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr9087.html",
+      "other_magnitude": null,
+      "spectral_type": "B7III",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr9087.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr9087.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr9087.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "3ee2e0ad4c976cac446aa3c59e612f3b58c30ec78bfab9aaee4359984b281228",
+          "sha256": "3ee2e0ad4c976cac446aa3c59e612f3b58c30ec78bfab9aaee4359984b281228",
+          "bytes": 28480,
+          "samples": 445,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10404.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD2811",
+      "aliases": [],
+      "ra_j2000": "00:31:18.490",
+      "dec_j2000": "-43:36:23.00",
+      "ra_deg": 7.8270416667,
+      "dec_deg": -43.6063888889,
+      "V_mag": 7.5,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A3V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd2811_stis_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd2811_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "5db674824b1d93a01f6e137184725d6d43536546a09494100b0f9f9c10fcb566",
+          "sha256": "acab85676724fb23402a79a17788d83721fcf3b9cceab97ef593b838e3d119d3",
+          "bytes": 129600,
+          "samples": 3755,
+          "wavelength_min_A": 1140.137,
+          "wavelength_max_A": 10118.536,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD2811",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10120.0,
+              "STIS                    hd2811.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319811.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4900.4
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-6.02",
+      "pm_dec_mas_yr": "-4.18",
+      "radial_velocity_km_s": null,
+      "variability_pct": null
+    },
+    {
+      "name": "HR153",
+      "aliases": [],
+      "ra_j2000": "00:36:58.30",
+      "dec_j2000": "+53:53:48.9",
+      "ra_deg": 9.2429166667,
+      "dec_deg": 53.8969166667,
+      "V_mag": 3.66,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr153.html",
+      "other_magnitude": null,
+      "spectral_type": "B2IV",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr153.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/hststan/fhr153_observed.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/hststan/fhr153.dat",
+          "collection": "hststan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "8c4ea8656d3ae5f9126dfaaf1ac19386bde7bb8f398d789161a271e464785c0c",
+          "sha256": "c8fc6682c06ee1dd572075efa27b002b19a58aace3777a8dc56b8ee8f8585c83",
+          "bytes": 64752,
+          "samples": 1349,
+          "wavelength_min_A": 1155.8,
+          "wavelength_max_A": 3198.2,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_IUE_1150_to_3200_A",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ]
+    },
+    {
+      "name": "HD009051",
+      "aliases": [],
+      "ra_j2000": "01:28:46.503",
+      "dec_j2000": "-24:20:25.44",
+      "ra_deg": 22.1937625,
+      "dec_deg": -24.3404,
+      "V_mag": 8.92,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G7III",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd009051_stis_009_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd009051_stis_009.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "308cdbc8e0293392bc42e23805cd32a60e1c7d46250ddbcc01337835c49a596e",
+          "sha256": "4d1df03123b6e21664517b98c8ac63a618a648bb8a421af117943496b932a3c1",
+          "bytes": 95040,
+          "samples": 2754,
+          "wavelength_min_A": 1711.235,
+          "wavelength_max_A": 9847.809,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD009051",
+          "observed_segments_A": [
+            [
+              1711.0,
+              9850.0,
+              "STIS                    hd009051.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              9850.0,
+              319734.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4906.9
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "53.56",
+      "pm_dec_mas_yr": "-17.03",
+      "radial_velocity_km_s": "-72",
+      "variability_pct": null
+    },
+    {
+      "name": "HD14943",
+      "aliases": [
+        "HR 701"
+      ],
+      "ra_j2000": "02:22:54.675",
+      "dec_j2000": "-51:05:31.66",
+      "ra_deg": 35.7278125,
+      "dec_deg": -51.0921277778,
+      "V_mag": 5.91,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A5V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd14943_stis_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd14943_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "5bf290208704e5b2a6434c92d08c8e1684d400be093ac3e704520356903e34df",
+          "sha256": "7cb550501ee6412b9a5632fc66b6e453a167941be7965485f989798338fc4dd8",
+          "bytes": 129600,
+          "samples": 3755,
+          "wavelength_min_A": 1140.298,
+          "wavelength_max_A": 10118.869,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD14943",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10120.0,
+              "STIS                    hd14943.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318991.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4915.6
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "22.33",
+      "pm_dec_mas_yr": "66.38",
+      "radial_velocity_km_s": "+5",
+      "variability_pct": "0.05"
+    },
+    {
+      "name": "KSI2 CETI",
+      "aliases": [
+        "HR718"
+      ],
+      "ra_j2000": "02:28:09.557",
+      "dec_j2000": "+08:27:36.22",
+      "ra_deg": 37.0398208333,
+      "dec_deg": 8.4600611111,
+      "V_mag": 4.28,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "B9III",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr718.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/ksi2ceti_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/ksi2ceti_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "42913120e14581460a194cf7567dbf5e3cabc25a60c2631f07c73402acb7190e",
+          "sha256": "1042e7fda6818f6ce9bb25c953cd652da525f68903347213b6535f0d72d8c307",
+          "bytes": 97920,
+          "samples": 2844,
+          "wavelength_min_A": 1667.466,
+          "wavelength_max_A": 10117.82,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "KSI2CETI",
+          "observed_segments_A": [
+            [
+              1667.0,
+              10120.0,
+              "STIS                    ksi2ceti.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319824.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4906.2
+        },
+        {
+          "path": "fhr718.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr718.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "e6bd7e67fbc7c9fcdebdd51312088990ad4d2d6b0ae86d025e84a672523ddb19",
+          "sha256": "e6bd7e67fbc7c9fcdebdd51312088990ad4d2d6b0ae86d025e84a672523ddb19",
+          "bytes": 28544,
+          "samples": 446,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10420.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "23.71",
+      "pm_dec_mas_yr": "-4.79",
+      "radial_velocity_km_s": "+12",
+      "variability_pct": null,
+      "kops_registered_object": "HR718"
+    },
+    {
+      "name": "BD+21 0607",
+      "aliases": [
+        "HD284248"
+      ],
+      "ra_j2000": "04:14:35.516",
+      "dec_j2000": "+22:21:04.25",
+      "ra_deg": 63.6479833333,
+      "dec_deg": 22.3511805556,
+      "V_mag": 9.22,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "F2",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd21d0607_stis_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd21d0607_stis_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "b0ab756ab0ff733624214e690b7ce81e2cfcd07b5d43566d56493b04c60d8925",
+          "sha256": "78c6c291ac8697062cbd41fc3fed058794a3f24b8a9194df652419dcfecc12e8",
+          "bytes": 97920,
+          "samples": 2801,
+          "wavelength_min_A": 1710.439,
+          "wavelength_max_A": 10074.607,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "BD21D0607",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10075.0,
+              "STIS                    bd21d0607.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10075.0,
+              318797.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4885.5
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "425.99",
+      "pm_dec_mas_yr": "-301.87",
+      "radial_velocity_km_s": "+340",
+      "variability_pct": null
+    },
+    {
+      "name": "HR1544",
+      "aliases": [],
+      "ra_j2000": "04:50:36.69",
+      "dec_j2000": "+08:54:00.7",
+      "ra_deg": 72.652875,
+      "dec_deg": 8.9001944444,
+      "V_mag": 4.36,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr1544.html",
+      "other_magnitude": null,
+      "spectral_type": "A1V",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr1544.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr1544.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr1544.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "3e35065c86979f2ab89942329a90e780186643141db27a08160428d4d856ee26",
+          "sha256": "3e35065c86979f2ab89942329a90e780186643141db27a08160428d4d856ee26",
+          "bytes": 28608,
+          "samples": 447,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10436.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD031128",
+      "aliases": [],
+      "ra_j2000": "04:52:09.910",
+      "dec_j2000": "-27:03:50.94",
+      "ra_deg": 73.0412916667,
+      "dec_deg": -27.06415,
+      "V_mag": 9.14,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "F4V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd031128_stis_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd031128_stis_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "b10e66472b9e7ecc25232e3ac9e4bdceb945478dd4056982e9c7dd69c17f1028",
+          "sha256": "da2681ca7d65026708aa9409abdd3c0a63deb8d9a095f7f92a9233e20b20a042",
+          "bytes": 97920,
+          "samples": 2800,
+          "wavelength_min_A": 1710.477,
+          "wavelength_max_A": 10069.636,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD031128",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10070.0,
+              "STIS                    hd031128.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10070.0,
+              318830.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4917.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "164.76",
+      "pm_dec_mas_yr": "-26.52",
+      "radial_velocity_km_s": "+112",
+      "variability_pct": null
+    },
+    {
+      "name": "LAMBDA LEP",
+      "aliases": [
+        "HR 1756",
+        "HD 34816"
+      ],
+      "ra_j2000": "05:19:34.524",
+      "dec_j2000": "-13:10:36.44",
+      "ra_deg": 79.89385,
+      "dec_deg": -13.1767888889,
+      "V_mag": 4.29,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "B0.5V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://simbad.harvard.edu/simbad/sim-id?Ident=HD+34816"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/lamlep_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/lamlep_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "4a0c00cd27762f0d3f018c1204df7f265706c77960b4c52ce2b3a441d84df99c",
+          "sha256": "5894a66fab87721a47822eb528119af55f32e2b58724d1309042aa0b447af5bb",
+          "bytes": 112320,
+          "samples": 3284,
+          "wavelength_min_A": 1148.6,
+          "wavelength_max_A": 10117.362,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "LAMLEP",
+          "observed_segments_A": [
+            [
+              1148.0,
+              1672.0,
+              "IUE*1.034               lam_lep_003.tab"
+            ],
+            [
+              1672.0,
+              10120.0,
+              "STIS                    lamlep.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319000.0,
+              "Hubeny Model            NLTE R=5000"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4907.3
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-3.30",
+      "pm_dec_mas_yr": "-4.91",
+      "radial_velocity_km_s": "+20",
+      "variability_pct": "0.35"
+    },
+    {
+      "name": "SIGMA ORI",
+      "aliases": [
+        "HR 1931",
+        "HD 37468"
+      ],
+      "ra_j2000": "05:38:44.765",
+      "dec_j2000": "-02:36:00.28",
+      "ra_deg": 84.6865208333,
+      "dec_deg": -2.6000777778,
+      "V_mag": 3.79,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "O9.5V+B0.2V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://simbad.harvard.edu/simbad/sim-id?Ident=%7Bsigma%7D+Ori"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/sigori_stis_001.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/sigori_stis_001.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "c234e80447facc45e99c7400e090748cd2e1407cce668449d3303ddf8bd475ef",
+          "sha256": "c234e80447facc45e99c7400e090748cd2e1407cce668449d3303ddf8bd475ef",
+          "bytes": 97920,
+          "samples": 2877,
+          "wavelength_min_A": 1669.074,
+          "wavelength_max_A": 10227.315,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "SIGORI",
+          "observed_segments_A": [
+            [
+              1669.0,
+              10227.0,
+              "STIS                    sigori.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4834.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "4.6",
+      "pm_dec_mas_yr": "-0.4",
+      "radial_velocity_km_s": "+29.9",
+      "variability_pct": null
+    },
+    {
+      "name": "HD37962",
+      "aliases": [],
+      "ra_j2000": "05:40:51.966",
+      "dec_j2000": "-31:21:03.99",
+      "ra_deg": 85.216525,
+      "dec_deg": -31.3511083333,
+      "V_mag": 7.85,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G2V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd37962_stis_011_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd37962_stis_011.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "639d77599a52c7878231c2d2bf7009066ec9a0070bbcf5cf8c9db0ebccdad6e1",
+          "sha256": "5f0f2cc17bdeb61cea062f7990624461dc6f689ac9f4dced9afc9fedbd04c06e",
+          "bytes": 97920,
+          "samples": 2809,
+          "wavelength_min_A": 1710.829,
+          "wavelength_max_A": 10117.114,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD37962",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd37962.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318986.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4886.9
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-59.65",
+      "pm_dec_mas_yr": "-365.23",
+      "radial_velocity_km_s": "+3",
+      "variability_pct": "<0.09"
+    },
+    {
+      "name": "HD37725",
+      "aliases": [],
+      "ra_j2000": "05:41:54.370",
+      "dec_j2000": "+29:17:50.96",
+      "ra_deg": 85.4765416667,
+      "dec_deg": 29.2974888889,
+      "V_mag": 8.31,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A3V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd37725_stiswfc_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd37725_stiswfc_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "a7d64e3a7a83697a922645998d945f1c2503819b842428f82ab9bf98b8eef966",
+          "sha256": "b01e8ab583dceed12a86e5110ca40ca632394fb0c12427d88fed8b147d5f58d6",
+          "bytes": 129600,
+          "samples": 3831,
+          "wavelength_min_A": 1140.269,
+          "wavelength_max_A": 11336.0,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD37725",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10120.0,
+              "STIS                    hd37725.mrg"
+            ],
+            [
+              10120.0,
+              11350.0,
+              "WFC3 IR grisms          hd37725.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              11350.0,
+              319811.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4901.8
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "15.05",
+      "pm_dec_mas_yr": "-26.93",
+      "radial_velocity_km_s": null,
+      "variability_pct": "0.13"
+    },
+    {
+      "name": "MU COL",
+      "aliases": [
+        "HR1996"
+      ],
+      "ra_j2000": "05:45:59.895",
+      "dec_j2000": "-32:18:23.16",
+      "ra_deg": 86.4995625,
+      "dec_deg": -32.3064333333,
+      "V_mag": 5.18,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "O9.5V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr1996.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/mucol_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/mucol_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "a5bc824c231ffa9f273a293acc8511c9088101b4e4f4ff2d64a47e050c174fa6",
+          "sha256": "616fbdee7c7b29513c141d02fd6b6f4e8c26d76c64591b6e7c3c73cedd0217e1",
+          "bytes": 112320,
+          "samples": 3285,
+          "wavelength_min_A": 1148.6,
+          "wavelength_max_A": 10119.002,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "MUCOL",
+          "observed_segments_A": [
+            [
+              1148.0,
+              1672.0,
+              "IUE*1.027               mu_col_006.tab"
+            ],
+            [
+              1672.0,
+              10120.0,
+              "STIS                    mucol.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318999.0,
+              "Hubeny Model            NLTE R=5000"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 5000.0
+        },
+        {
+          "path": "eso/hststan/fhr1996_observed.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/hststan/fhr1996.dat",
+          "collection": "hststan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "e89b4bfbf2c0658f46ec332cf478339ec9b1b5e50f17db775af9941346feba79",
+          "sha256": "523e6186d43305394a3bec36896b4b740256a68bf0612e3f71973c6449967879",
+          "bytes": 63168,
+          "samples": 1316,
+          "wavelength_min_A": 1155.8,
+          "wavelength_max_A": 3199.955,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_IUE_1150_to_3200_A",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "2.99",
+      "pm_dec_mas_yr": "-22.03",
+      "radial_velocity_km_s": "+109",
+      "variability_pct": "0.12"
+    },
+    {
+      "name": "HD38949",
+      "aliases": [],
+      "ra_j2000": "05:48:20.059",
+      "dec_j2000": "-24:27:49.85",
+      "ra_deg": 87.0835791667,
+      "dec_deg": -24.4638472222,
+      "V_mag": 7.8,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G1V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd38949_stis_009_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd38949_stis_009.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "52c8069e74cdbfa515ecd3b7b3d2f1f46b31769e37b14c0b22fb3992ea11d0e1",
+          "sha256": "8ef4e16c2c85c7a19d619d0b34e2a80283574d4f2e0834213477e0e06bb059f8",
+          "bytes": 97920,
+          "samples": 2810,
+          "wavelength_min_A": 1710.241,
+          "wavelength_max_A": 10118.982,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD38949",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd38949.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319811.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4871.6
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-30.44",
+      "pm_dec_mas_yr": "-35.42",
+      "radial_velocity_km_s": "+3",
+      "variability_pct": "1.17"
+    },
+    {
+      "name": "ETA1 DOR",
+      "aliases": [
+        "HD42525"
+      ],
+      "ra_j2000": "06:06:09.382",
+      "dec_j2000": "-66:02:22.63",
+      "ra_deg": 91.5390916667,
+      "dec_deg": -66.0396194444,
+      "V_mag": 5.69,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A0V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/eta1dor_stis_005_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/eta1dor_stis_005.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "24a7cffaa4f64109b09511dba7bcababef200dd4e9f6635cafbca04cd9c3416e",
+          "sha256": "0f2659a0ae8793d9407f34d2be7704e12cfa4d438be041182fd789d675b2dfd7",
+          "bytes": 97920,
+          "samples": 2841,
+          "wavelength_min_A": 1668.979,
+          "wavelength_max_A": 10115.427,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "ETA1DOR",
+          "observed_segments_A": [
+            [
+              1668.0,
+              10120.0,
+              "STIS                    eta1dor.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318730.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4922.0
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "13.66",
+      "pm_dec_mas_yr": "27.82",
+      "radial_velocity_km_s": "+17.6",
+      "variability_pct": "0.18"
+    },
+    {
+      "name": "HILT600",
+      "aliases": [],
+      "ra_j2000": "06:45:13.33",
+      "dec_j2000": "+02:08:14.1",
+      "ra_deg": 101.3055416667,
+      "dec_deg": 2.13725,
+      "V_mag": 10.44,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hilt600.html",
+      "other_magnitude": null,
+      "spectral_type": "B1",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hilt600.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhilt600.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhilt600.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "be4f2d2613c05ea5c6dcb3b33827db30e2b3dbb1448586745b89a9bafdc9c7e2",
+          "sha256": "be4f2d2613c05ea5c6dcb3b33827db30e2b3dbb1448586745b89a9bafdc9c7e2",
+          "bytes": 8768,
+          "samples": 137,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10100.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD49798",
+      "aliases": [],
+      "ra_j2000": "06:48:04.64",
+      "dec_j2000": "-44:18:59.3",
+      "ra_deg": 102.0193333333,
+      "dec_deg": -44.3164722222,
+      "V_mag": 8.3,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hd49798.html",
+      "other_magnitude": null,
+      "spectral_type": "O6",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hd49798.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/hststan/fhd49798_observed.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/hststan/fhd49798.dat",
+          "collection": "hststan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "0cf6241340ccb6198842e47f7c69b81460154b0c2bc5ab8f93f1dec300849607",
+          "sha256": "5172a36d7f7b9eda50164daf1b8cc6727b983add13c8503b868fc590a766d45f",
+          "bytes": 64752,
+          "samples": 1349,
+          "wavelength_min_A": 1155.8,
+          "wavelength_max_A": 3198.2,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_IUE_1150_to_3200_A",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ]
+    },
+    {
+      "name": "HD55677",
+      "aliases": [],
+      "ra_j2000": "07:14:31.290",
+      "dec_j2000": "+13:51:36.79",
+      "ra_deg": 108.630375,
+      "dec_deg": 13.8602194444,
+      "V_mag": 9.41,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A4V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd55677_stis_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd55677_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "84618e7ac3bd6537308b15d51ae02b3479dc6920514a8e22e607428325fb7541",
+          "sha256": "668b4e8e489ee1b5b9457fdd70cf26b2fe5e337c08367ff95af01252871a0004",
+          "bytes": 129600,
+          "samples": 3755,
+          "wavelength_min_A": 1140.336,
+          "wavelength_max_A": 10119.724,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD55677",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10120.0,
+              "STIS                    hd55677.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319809.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4877.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-2.66",
+      "pm_dec_mas_yr": "-6.81",
+      "radial_velocity_km_s": "-2",
+      "variability_pct": "0.24"
+    },
+    {
+      "name": "HD60753",
+      "aliases": [],
+      "ra_j2000": "07:33:27.319",
+      "dec_j2000": "-50:35:03.31",
+      "ra_deg": 113.3638291667,
+      "dec_deg": -50.5842527778,
+      "V_mag": 6.68,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "B3IV",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hd60753.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd60753_stis_004.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd60753_stis_004.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "a04b17756ba454ee0154692775433422c8feeb3c390b9eef9a2eb002d6cefae5",
+          "sha256": "a04b17756ba454ee0154692775433422c8feeb3c390b9eef9a2eb002d6cefae5",
+          "bytes": 112320,
+          "samples": 3306,
+          "wavelength_min_A": 1148.6,
+          "wavelength_max_A": 10224.991,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "HD60753",
+          "observed_segments_A": [
+            [
+              1148.0,
+              1672.0,
+              "IUE                     hd60753_004.fits"
+            ],
+            [
+              1672.0,
+              10224.0,
+              "STIS                    hd60753.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4839.0
+        },
+        {
+          "path": "eso/hststan/fhd60753_observed.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/hststan/fhd60753.dat",
+          "collection": "hststan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "217fbeb165cbfe381749863d9a42c050b62609b36f8208c380e908a3ec0b1d75",
+          "sha256": "420a9ab78620c32649fc713ca114ba1a1c396cb06084030ae1f17ca37d77748b",
+          "bytes": 64896,
+          "samples": 1352,
+          "wavelength_min_A": 1151.152,
+          "wavelength_max_A": 3198.2,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_IUE_1150_to_3200_A",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-3.12",
+      "pm_dec_mas_yr": "5.31",
+      "radial_velocity_km_s": "+20",
+      "variability_pct": null
+    },
+    {
+      "name": "BD+75 325",
+      "aliases": [
+        "BD+75d325"
+      ],
+      "ra_j2000": "08:10:49.490",
+      "dec_j2000": "+74:57:57.94",
+      "ra_deg": 122.7062083333,
+      "dec_deg": 74.9660944444,
+      "V_mag": 9.55,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "sdO5",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://www.eso.org/sci/observing/tools/standards/spectra/bd75d325.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd_75d325_stis_006.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd_75d325_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "c9a4e60afc27c7f2bfb66f54f2bbfe049f782063c3f0868c511a4a39931dc581",
+          "sha256": "c9a4e60afc27c7f2bfb66f54f2bbfe049f782063c3f0868c511a4a39931dc581",
+          "bytes": 112320,
+          "samples": 3359,
+          "wavelength_min_A": 1140.6,
+          "wavelength_max_A": 10237.664,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "BD75",
+          "observed_segments_A": [
+            [
+              1140.0,
+              1785.0,
+              "FOS BLUE                BD_75D325_FOS_003"
+            ],
+            [
+              1785.0,
+              10237.0,
+              "STIS                    bd_75d325.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4785.9
+        },
+        {
+          "path": "eso/okestan/fbd75d325.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/okestan/fbd75d325.dat",
+          "collection": "okestan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "e9f5af7a63c1343d9542704473ea1d38c250de547789b1d73a6c1c613fdd990d",
+          "sha256": "e9f5af7a63c1343d9542704473ea1d38c250de547789b1d73a6c1c613fdd990d",
+          "bytes": 240064,
+          "samples": 3751,
+          "wavelength_min_A": 3200.0,
+          "wavelength_max_A": 9200.0,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "7.17",
+      "pm_dec_mas_yr": "10.30",
+      "radial_velocity_km_s": "-50",
+      "variability_pct": null
+    },
+    {
+      "name": "BD+54 1216",
+      "aliases": [
+        "HD233511"
+      ],
+      "ra_j2000": "08:19:22.572",
+      "dec_j2000": "+54:05:09.63",
+      "ra_deg": 124.84405,
+      "dec_deg": 54.0860083333,
+      "V_mag": 9.71,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "sdF6",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd54d1216_stis_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd54d1216_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "c957160734ee90f8055c327a2c2c43f5e3b7a858f379d7185725b95ca25b2404",
+          "sha256": "3170a2adcf476f15921b1027222887ea9c28c6ecd522af80e48a37b185b11774",
+          "bytes": 97920,
+          "samples": 2801,
+          "wavelength_min_A": 1711.236,
+          "wavelength_max_A": 10068.844,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "BD54D1216",
+          "observed_segments_A": [
+            [
+              1711.0,
+              10070.0,
+              "STIS                    bd54d1216.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10070.0,
+              318781.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4888.9
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-34.20",
+      "pm_dec_mas_yr": "-628.56",
+      "radial_velocity_km_s": "+66",
+      "variability_pct": null
+    },
+    {
+      "name": "HD074000",
+      "aliases": [],
+      "ra_j2000": "08:40:50.804",
+      "dec_j2000": "-16:20:42.51",
+      "ra_deg": 130.2116833333,
+      "dec_deg": -16.3451416667,
+      "V_mag": 9.66,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "sdF6",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd074000_stis_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd074000_stis_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "71a2bf60b7cdcf0667c1dbb344076f9d20e08b2c4cc290453ecb94d019754e0a",
+          "sha256": "c60c933d578a7ffcc858f681697ca5e6d6974a4681fc83cbcc2626e204b09277",
+          "bytes": 97920,
+          "samples": 2803,
+          "wavelength_min_A": 1711.229,
+          "wavelength_max_A": 10077.486,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD074000",
+          "observed_segments_A": [
+            [
+              1711.0,
+              10080.0,
+              "STIS                    hd074000.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10080.0,
+              318930.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4889.2
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "350.82",
+      "pm_dec_mas_yr": "-484.16",
+      "radial_velocity_km_s": "+206",
+      "variability_pct": null
+    },
+    {
+      "name": "HR3454",
+      "aliases": [],
+      "ra_j2000": "08:43:13.46",
+      "dec_j2000": "+03:23:55.1",
+      "ra_deg": 130.8060833333,
+      "dec_deg": 3.3986388889,
+      "V_mag": 4.3,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr3454.html",
+      "other_magnitude": null,
+      "spectral_type": "B3V",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr3454.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr3454.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr3454.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "b42fa040693769cd6ae6bd16130c887f0862f75e723e90cc352bb6165650cf51",
+          "sha256": "b42fa040693769cd6ae6bd16130c887f0862f75e723e90cc352bb6165650cf51",
+          "bytes": 28224,
+          "samples": 441,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10340.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "BD+29 2091",
+      "aliases": [],
+      "ra_j2000": "10:47:23.163",
+      "dec_j2000": "+28:23:55.93",
+      "ra_deg": 161.8465125,
+      "dec_deg": 28.3988694444,
+      "V_mag": 10.22,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "F5",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd29d2091_stis_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd29d2091_stis_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "965bb4865d073abe4e0665978b3fc90b6024a9ea7e20b2108b21e99c0c128106",
+          "sha256": "acef161c593216244ec7ca748edd67b84a9046805f7c2c27ac13af74a30c296e",
+          "bytes": 97920,
+          "samples": 2798,
+          "wavelength_min_A": 1711.202,
+          "wavelength_max_A": 10065.686,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "BD29D2091",
+          "observed_segments_A": [
+            [
+              1711.0,
+              10070.0,
+              "STIS                    bd29d2091.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10070.0,
+              318799.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4889.6
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "177.50",
+      "pm_dec_mas_yr": "-824.83",
+      "radial_velocity_km_s": "+83",
+      "variability_pct": null
+    },
+    {
+      "name": "HD93521",
+      "aliases": [],
+      "ra_j2000": "10:48:23.512",
+      "dec_j2000": "+37:34:13.09",
+      "ra_deg": 162.0979666667,
+      "dec_deg": 37.5703027778,
+      "V_mag": 6.99,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "O9Vp",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hd93521.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd93521_stis_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd93521_stis_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "e2e859c60edd190e389a18c08186565afcbbf6f97ea1f5ffb8ebfdda5d2bdb89",
+          "sha256": "0e61de8e85199ec6dba764c1637511696524ea3c6fb873cc430ff8422ff2e7e7",
+          "bytes": 112320,
+          "samples": 3284,
+          "wavelength_min_A": 1148.6,
+          "wavelength_max_A": 10118.792,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD93521",
+          "observed_segments_A": [
+            [
+              1148.0,
+              1680.0,
+              "IUE*1.032               HD93521_005"
+            ],
+            [
+              1680.0,
+              10120.0,
+              "STIS                    hd93521.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318938.0,
+              "Hubeny Model            NLTE R=5000"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4917.1
+        },
+        {
+          "path": "eso/okestan/fhd93521.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/okestan/fhd93521.dat",
+          "collection": "okestan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "b425c1f67f199b7d38346ed63f5b267078c0e71dd90593d385f55ee8235ecbb6",
+          "sha256": "b425c1f67f199b7d38346ed63f5b267078c0e71dd90593d385f55ee8235ecbb6",
+          "bytes": 240064,
+          "samples": 3751,
+          "wavelength_min_A": 3200.0,
+          "wavelength_max_A": 9200.0,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "0.22",
+      "pm_dec_mas_yr": "1.72",
+      "radial_velocity_km_s": "-14",
+      "variability_pct": null
+    },
+    {
+      "name": "HR4468",
+      "aliases": [],
+      "ra_j2000": "11:36:40.91",
+      "dec_j2000": "-09:48:08.2",
+      "ra_deg": 174.1704583333,
+      "dec_deg": -9.8022777778,
+      "V_mag": 4.7,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr4468.html",
+      "other_magnitude": null,
+      "spectral_type": "B9.5V",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr4468.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr4468.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr4468.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "3a6ff8bd0f95c450e4fa2932be7eae37e40f55c414edd6508b8aaec2cf5c4ab8",
+          "sha256": "3a6ff8bd0f95c450e4fa2932be7eae37e40f55c414edd6508b8aaec2cf5c4ab8",
+          "bytes": 28096,
+          "samples": 439,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10308.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD101452",
+      "aliases": [],
+      "ra_j2000": "11:40:13.651",
+      "dec_j2000": "-39:08:47.67",
+      "ra_deg": 175.0568791667,
+      "dec_deg": -39.146575,
+      "V_mag": 8.2,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A2/3",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd101452_stis_005_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd101452_stis_005.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "de0cbabd319cc4b4451fbcde21a73e80885109500f8e8ceb0227cd7e5e9b8842",
+          "sha256": "a5cbca4dc11045707139da997b0dc16ba2f7e9f20e486ef83ca7f2428af58b2b",
+          "bytes": 97920,
+          "samples": 2809,
+          "wavelength_min_A": 1710.911,
+          "wavelength_max_A": 10116.152,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD101452",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd101452.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319811.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4907.3
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-34.17",
+      "pm_dec_mas_yr": "-20.98",
+      "radial_velocity_km_s": null,
+      "variability_pct": "<0.09"
+    },
+    {
+      "name": "HD106252",
+      "aliases": [],
+      "ra_j2000": "12:13:29.510",
+      "dec_j2000": "+10:02:29.89",
+      "ra_deg": 183.3729583333,
+      "dec_deg": 10.0416361111,
+      "V_mag": 7.36,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G0",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd106252_stis_009_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd106252_stis_009.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "8f8e1c6308dfeac59d2b5993df20c53c5ae83908bb38ac2dde25f647490b9772",
+          "sha256": "9b04f2a7b103f87621329885e36555cebe797595be7d1e72b75777cdb2ba261d",
+          "bytes": 97920,
+          "samples": 2810,
+          "wavelength_min_A": 1711.287,
+          "wavelength_max_A": 10115.284,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD106252",
+          "observed_segments_A": [
+            [
+              1711.0,
+              10120.0,
+              "STIS                    hd106252.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318728.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4914.0
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "22.86",
+      "pm_dec_mas_yr": "-280.01",
+      "radial_velocity_km_s": "+16",
+      "variability_pct": null
+    },
+    {
+      "name": "Feige66",
+      "aliases": [],
+      "ra_j2000": "12:37:23.55",
+      "dec_j2000": "+25:04:00.3",
+      "ra_deg": 189.348125,
+      "dec_deg": 25.06675,
+      "V_mag": 10.5,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/feige66.html",
+      "other_magnitude": null,
+      "spectral_type": "sdO",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/feige66.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/feige66_002.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/calspec/feige66_002.fits",
+          "collection": "historical",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "45ca5d7b41c3a214d3f1d2cee88ce037ddab5824eba09c7dedd1c4133e860fb6",
+          "sha256": "45ca5d7b41c3a214d3f1d2cee88ce037ddab5824eba09c7dedd1c4133e860fb6",
+          "bytes": 109440,
+          "samples": 5110,
+          "wavelength_min_A": 1147.8,
+          "wavelength_max_A": 9202.53,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "FEIGE66",
+          "observed_segments_A": [
+            [
+              1147.8,
+              3198.3,
+              "IUE       feige66_016.tab"
+            ],
+            [
+              3200.0,
+              9200.0,
+              "OKE DBSP  feige66_017.tab"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 5000.0
+        },
+        {
+          "path": "eso/okestan/ffeige66.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/okestan/ffeige66.dat",
+          "collection": "okestan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "bb4093953b573dbbcb8f9b914f6e0ffa0ab5e04114a63498ab1ebe9d5afef157",
+          "sha256": "bb4093953b573dbbcb8f9b914f6e0ffa0ab5e04114a63498ab1ebe9d5afef157",
+          "bytes": 240064,
+          "samples": 3751,
+          "wavelength_min_A": 3200.0,
+          "wavelength_max_A": 9200.0,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ]
+    },
+    {
+      "name": "HD111980",
+      "aliases": [],
+      "ra_j2000": "12:53:15.053",
+      "dec_j2000": "-18:31:20.01",
+      "ra_deg": 193.3127208333,
+      "dec_deg": -18.522225,
+      "V_mag": 8.38,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "F7V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd111980_stis_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd111980_stis_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "b1d990487c0c444312dbea3f4a3094b19538d82a968469673510668d7d8a07e8",
+          "sha256": "4559edf1317caed905d2fac9ee05c74bad7a52414a407a12839626d3b59e1e0a",
+          "bytes": 97920,
+          "samples": 2810,
+          "wavelength_min_A": 1710.616,
+          "wavelength_max_A": 10115.778,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD111980",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd111980.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318876.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4916.5
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "299.49",
+      "pm_dec_mas_yr": "-796.09",
+      "radial_velocity_km_s": "+155",
+      "variability_pct": null
+    },
+    {
+      "name": "HR4963",
+      "aliases": [],
+      "ra_j2000": "13:09:56.96",
+      "dec_j2000": "-05:32:20.5",
+      "ra_deg": 197.4873333333,
+      "dec_deg": -5.5390277778,
+      "V_mag": 4.38,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr4963.html",
+      "other_magnitude": null,
+      "spectral_type": "A1IV",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr4963.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr4963.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr4963.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "b77b4b90bb0cf557c5acbb7b6fd16a5a0a6f0d1428c214a949171515a978d234",
+          "sha256": "b77b4b90bb0cf557c5acbb7b6fd16a5a0a6f0d1428c214a949171515a978d234",
+          "bytes": 28480,
+          "samples": 445,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10404.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD115169",
+      "aliases": [],
+      "ra_j2000": "13:15:47.388",
+      "dec_j2000": "-29:30:21.18",
+      "ra_deg": 198.94745,
+      "dec_deg": -29.5058833333,
+      "V_mag": 9.2,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G3V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd115169_stis_005_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd115169_stis_005.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "4be15cc58d3244464fd54d0d58e21098b74afe624941040a77c7ae4d292ca811",
+          "sha256": "894838eda0e5e02094a07f0accdaf021f6944fa430d9c0258a8b9921cad56ffc",
+          "bytes": 97920,
+          "samples": 2810,
+          "wavelength_min_A": 1710.825,
+          "wavelength_max_A": 10116.706,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD115169",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd115169.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319834.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4870.9
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-110.57",
+      "pm_dec_mas_yr": "-82.09",
+      "radial_velocity_km_s": "+21.2",
+      "variability_pct": "<0.11"
+    },
+    {
+      "name": "HD116405",
+      "aliases": [],
+      "ra_j2000": "13:22:45.124",
+      "dec_j2000": "+44:42:53.91",
+      "ra_deg": 200.6880166667,
+      "dec_deg": 44.714975,
+      "V_mag": 8.34,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A0V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd116405_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd116405_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "851915fd4d2731a6d2981b7295ce79bd4fbed5f649240a4db76db134ace390a8",
+          "sha256": "fd53fbb2caa844bf39d0cd7186d1980aafc66a48b43b1b71765044fc04be49c2",
+          "bytes": 129600,
+          "samples": 3755,
+          "wavelength_min_A": 1140.271,
+          "wavelength_max_A": 10118.523,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD116405",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10120.0,
+              "STIS                    hd116405.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319791.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4866.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "8.01",
+      "pm_dec_mas_yr": "-10.29",
+      "radial_velocity_km_s": "-19",
+      "variability_pct": "<0.10"
+    },
+    {
+      "name": "CD-32d9927",
+      "aliases": [],
+      "ra_j2000": "14:11:46.37",
+      "dec_j2000": "-33:03:14.3",
+      "ra_deg": 212.9432083333,
+      "dec_deg": -33.0539722222,
+      "V_mag": 10.42,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/cd32d9927.html",
+      "other_magnitude": null,
+      "spectral_type": "A0",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/cd32d9927.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fcd32d9927.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fcd32d9927.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "c72a031c7594f9c83a1059a9cea3f158bd5b01bed53d7b5e2cad6ab23acf0f8a",
+          "sha256": "c72a031c7594f9c83a1059a9cea3f158bd5b01bed53d7b5e2cad6ab23acf0f8a",
+          "bytes": 8896,
+          "samples": 139,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10200.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD128998",
+      "aliases": [
+        "HR 5467"
+      ],
+      "ra_j2000": "14:38:15.222",
+      "dec_j2000": "+54:01:24.02",
+      "ra_deg": 219.563425,
+      "dec_deg": 54.0233388889,
+      "V_mag": 5.83,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A1V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd128998_stis_004_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd128998_stis_004.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "08655a776815d14fc3f576dd871ae1b6c61e1d09e861092c5f6100b343e0e5dd",
+          "sha256": "2110ec5b52c34982b0d8b68055250827f3277ac275166768ce2b9697c4a7128e",
+          "bytes": 97920,
+          "samples": 2843,
+          "wavelength_min_A": 1668.438,
+          "wavelength_max_A": 10119.641,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD128998",
+          "observed_segments_A": [
+            [
+              1668.0,
+              10120.0,
+              "STIS                    hd128998.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318982.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4917.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "17.28",
+      "pm_dec_mas_yr": "-18.99",
+      "radial_velocity_km_s": "-3.0",
+      "variability_pct": "0.05"
+    },
+    {
+      "name": "HR5501",
+      "aliases": [],
+      "ra_j2000": "14:45:30.25",
+      "dec_j2000": "+00:43:02.7",
+      "ra_deg": 221.3760416667,
+      "dec_deg": 0.7174166667,
+      "V_mag": 5.68,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr5501.html",
+      "other_magnitude": null,
+      "spectral_type": "B9.5V",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr5501.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr5501.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr5501.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "a6e6e743a2104038b98dafd1368d2acb3e08fa997ebbdb8143ed6fa05e556584",
+          "sha256": "a6e6e743a2104038b98dafd1368d2acb3e08fa997ebbdb8143ed6fa05e556584",
+          "bytes": 28416,
+          "samples": 444,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10388.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "109 VIR",
+      "aliases": [
+        "HD130109"
+      ],
+      "ra_j2000": "14:46:14.925",
+      "dec_j2000": "+01:53:34.38",
+      "ra_deg": 221.5621875,
+      "dec_deg": 1.8928833333,
+      "V_mag": 3.73,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A0III",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/109vir_stis_005_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/109vir_stis_005.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "017f7864e610bb92519761d8f6ec01e2e1cbbbea03ba10b7176f58bc5c755e7f",
+          "sha256": "d345dcd4c01761e8e1f4a00d2b9a7beceecbc6f2e00db7e718108782de64c51d",
+          "bytes": 97920,
+          "samples": 2842,
+          "wavelength_min_A": 1669.532,
+          "wavelength_max_A": 10118.142,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "109VIR",
+          "observed_segments_A": [
+            [
+              1669.0,
+              10120.0,
+              "STIS                    109vir.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319805.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4911.0
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-114.03",
+      "pm_dec_mas_yr": "-22.13",
+      "radial_velocity_km_s": "-6.1",
+      "variability_pct": null
+    },
+    {
+      "name": "BD+26 2606",
+      "aliases": [],
+      "ra_j2000": "14:49:02.355",
+      "dec_j2000": "+25:42:09.14",
+      "ra_deg": 222.2598125,
+      "dec_deg": 25.7025388889,
+      "V_mag": 9.73,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A5",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd26d2606_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd26d2606_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "be94cd92f8b8a38c6d2817608d99bb8a904c5650849b82b66f8c496fa90f84f1",
+          "sha256": "07d65a38e9b95fb6193cfe36bf5c9131492f58848bddfa6604c5054ba0f421f5",
+          "bytes": 97920,
+          "samples": 2808,
+          "wavelength_min_A": 1710.123,
+          "wavelength_max_A": 10115.246,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "BD26D2606",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    bd26d2606.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319846.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4866.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-5.88",
+      "pm_dec_mas_yr": "-347.60",
+      "radial_velocity_km_s": "+33",
+      "variability_pct": null
+    },
+    {
+      "name": "BD+33d2642",
+      "aliases": [],
+      "ra_j2000": "15:51:59.86",
+      "dec_j2000": "+32:56:54.8",
+      "ra_deg": 237.9994166667,
+      "dec_deg": 32.9485555556,
+      "V_mag": 10.81,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/bd33d2642.html",
+      "other_magnitude": null,
+      "spectral_type": "B2IV",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/bd33d2642.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd_33d2642_004.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/calspec/bd_33d2642_004.fits",
+          "collection": "historical",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "6322f96504bf88752a3f30f5577b6051c7ad3424728302e9ae2560c1dfb1638f",
+          "sha256": "6322f96504bf88752a3f30f5577b6051c7ad3424728302e9ae2560c1dfb1638f",
+          "bytes": 109440,
+          "samples": 5106,
+          "wavelength_min_A": 1148.6,
+          "wavelength_max_A": 9202.53,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "BD+33D2642",
+          "observed_segments_A": [
+            [
+              1148.6,
+              3198.2,
+              "IUE       bd_33d2642_015.tab"
+            ],
+            [
+              3200.0,
+              9200.0,
+              "OKE DBSP  bd_33d2642_016.tab"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 5000.0
+        },
+        {
+          "path": "eso/okestan/fbd33d2642.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/okestan/fbd33d2642.dat",
+          "collection": "okestan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "7973c6d3ec863e3924fe9a5a526a328b16a1c23137bfac0812d77517bef33773",
+          "sha256": "7973c6d3ec863e3924fe9a5a526a328b16a1c23137bfac0812d77517bef33773",
+          "bytes": 240064,
+          "samples": 3751,
+          "wavelength_min_A": 3200.0,
+          "wavelength_max_A": 9200.0,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ]
+    },
+    {
+      "name": "HD142331",
+      "aliases": [],
+      "ra_j2000": "15:54:19.788",
+      "dec_j2000": "-08:34:49.37",
+      "ra_deg": 238.58245,
+      "dec_deg": -8.5803805556,
+      "V_mag": 8.75,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G5V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd142331_stis_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd142331_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "324bbf43f6d7c8ab50296478db9d4e16d379f4039da5a14fe186046a1dab55f8",
+          "sha256": "268b9d8a7380ad14948158398ac8759e17b16e5fd5aa4f64bb6027597efe2c46",
+          "bytes": 97920,
+          "samples": 2811,
+          "wavelength_min_A": 1710.137,
+          "wavelength_max_A": 10117.97,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD142331",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd142331.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318910.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4891.3
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-105.98",
+      "pm_dec_mas_yr": "-23.73",
+      "radial_velocity_km_s": "-70.8",
+      "variability_pct": null
+    },
+    {
+      "name": "18 SCO",
+      "aliases": [
+        "HD146233"
+      ],
+      "ra_j2000": "16:15:37.270",
+      "dec_j2000": "-08:22:09.98",
+      "ra_deg": 243.9052916667,
+      "dec_deg": -8.3694388889,
+      "V_mag": 5.5,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G2V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/18sco_stis_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/18sco_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "1beb5393424e0537b9a8f1328119430a169dc4934e9b944de4d719a66bc440eb",
+          "sha256": "9638054272f3d17de3b52f73f78a322527d330a7ffc77963195f24e1ac3698cd",
+          "bytes": 97920,
+          "samples": 2811,
+          "wavelength_min_A": 1710.185,
+          "wavelength_max_A": 10118.145,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "18SCO",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    18sco.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318998.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4888.5
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "232.16",
+      "pm_dec_mas_yr": "-495.37",
+      "radial_velocity_km_s": "+11.9",
+      "variability_pct": null
+    },
+    {
+      "name": "BD+60 1753",
+      "aliases": [],
+      "ra_j2000": "17:24:52.275",
+      "dec_j2000": "+60:25:50.75",
+      "ra_deg": 261.2178125,
+      "dec_deg": 60.4307638889,
+      "V_mag": 9.65,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A1V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd60d1753_stiswfc_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd60d1753_stiswfc_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "56db4f0895f6c765acffa16513e7e09ee78cdb93e49ea3e294cf8e7ae16c96b7",
+          "sha256": "0222afb473432dd25e0785027c6877c84076716e2158831bfc9cf2accc1efbeb",
+          "bytes": 129600,
+          "samples": 3750,
+          "wavelength_min_A": 1140.3,
+          "wavelength_max_A": 16850.0,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "BD60D1753",
+          "observed_segments_A": [
+            [
+              1140.0,
+              8000.0,
+              "STIS                    bd60d1753.mrg"
+            ],
+            [
+              8000.0,
+              16865.0,
+              "WFC3 IR grisms          bd60d1753.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              16865.0,
+              319782.0,
+              "Meszaros et al. 2024    bosz2025 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4906.7
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "4.89",
+      "pm_dec_mas_yr": "3.76",
+      "radial_velocity_km_s": "-27.3",
+      "variability_pct": "<0.17"
+    },
+    {
+      "name": "HD158485",
+      "aliases": [
+        "HR 6514"
+      ],
+      "ra_j2000": "17:26:04.837",
+      "dec_j2000": "+58:39:06.83",
+      "ra_deg": 261.5201541667,
+      "dec_deg": 58.6518972222,
+      "V_mag": 6.5,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A4V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd158485_stis_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd158485_stis_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "dbb518f0f1ad4cf11b84055c87070acd7e890ac7b32cd8b3bb884de396d2d5e8",
+          "sha256": "190dea610a234f09abc55e8c92141490cf5513ba2b844e910ba1871eca2cd786",
+          "bytes": 129600,
+          "samples": 3755,
+          "wavelength_min_A": 1140.053,
+          "wavelength_max_A": 10118.678,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD158485",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10120.0,
+              "STIS                    hd158485.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319779.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4998.4
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-9.10",
+      "pm_dec_mas_yr": "14.67",
+      "radial_velocity_km_s": "-30",
+      "variability_pct": "0.42"
+    },
+    {
+      "name": "HD159222",
+      "aliases": [
+        "HR 6538"
+      ],
+      "ra_j2000": "17:32:00.992",
+      "dec_j2000": "+34:16:16.13",
+      "ra_deg": 263.0041333333,
+      "dec_deg": 34.2711472222,
+      "V_mag": 6.56,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G1V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd159222_stis_009_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd159222_stis_009.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "0ff4ac06e6b6d27c83186d8e118d2d09cbd474bfa811e3ce738997ed5922c9ed",
+          "sha256": "15018f33ac00467dd4788ecbaa56126f85a94f231cd05924f1ca39e51ef257e4",
+          "bytes": 97920,
+          "samples": 2810,
+          "wavelength_min_A": 1710.248,
+          "wavelength_max_A": 10119.196,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD159222",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd159222.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318930.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4917.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-240.70",
+      "pm_dec_mas_yr": "63.71",
+      "radial_velocity_km_s": "-52",
+      "variability_pct": null
+    },
+    {
+      "name": "DELTA UMI",
+      "aliases": [
+        "HD166205"
+      ],
+      "ra_j2000": "17:32:12.997",
+      "dec_j2000": "+86:35:11.26",
+      "ra_deg": 263.0541541667,
+      "dec_deg": 86.5864611111,
+      "V_mag": 4.34,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A1V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/delumi_stis_005_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/delumi_stis_005.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "c67a28ba554852332421358dc569b6b650875c5b966f5fba9ae006c7ad364d2d",
+          "sha256": "7ae005bd727726fbe35d75355363c716c4c8b523502b22f06a3e25ff88197b66",
+          "bytes": 97920,
+          "samples": 2841,
+          "wavelength_min_A": 1668.685,
+          "wavelength_max_A": 10115.771,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "DELUMI",
+          "observed_segments_A": [
+            [
+              1668.0,
+              10120.0,
+              "STIS                    delumi.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318977.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4917.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "10.17",
+      "pm_dec_mas_yr": "53.97",
+      "radial_velocity_km_s": "-7.6",
+      "variability_pct": "0.04"
+    },
+    {
+      "name": "BD+02 3375",
+      "aliases": [],
+      "ra_j2000": "17:39:45.595",
+      "dec_j2000": "+02:24:59.61",
+      "ra_deg": 264.9399791667,
+      "dec_deg": 2.4165583333,
+      "V_mag": 9.93,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A5",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd02d3375_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd02d3375_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "8f81f99175e0d05671b9bab933692b8ae96c9b51e200b8f39e0a0784a1c009ea",
+          "sha256": "5ec5cd423c5f426667e75a85fadf58fca3e7bb58fb3a16b9ac903858b4767057",
+          "bytes": 97920,
+          "samples": 2795,
+          "wavelength_min_A": 1710.443,
+          "wavelength_max_A": 10049.192,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "BD02D3375",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10050.0,
+              "STIS                    bd02d3375.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10050.0,
+              319387.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4901.8
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-366.01",
+      "pm_dec_mas_yr": "75.12",
+      "radial_velocity_km_s": "-398",
+      "variability_pct": null
+    },
+    {
+      "name": "HD160617",
+      "aliases": [],
+      "ra_j2000": "17:42:49.324",
+      "dec_j2000": "-40:19:15.51",
+      "ra_deg": 265.7055166667,
+      "dec_deg": -40.320975,
+      "V_mag": 8.73,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "F",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd160617_stis_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd160617_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "44ad5784ff8d254396dd16ada12805f6aa960b28ddb2dc68b785aa0551391328",
+          "sha256": "8992a7406b6f527e5c37075b9c0f47b3f49290c11ae9207c30bcc3286790fb24",
+          "bytes": 97920,
+          "samples": 2799,
+          "wavelength_min_A": 1710.651,
+          "wavelength_max_A": 10065.155,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD160617",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10070.0,
+              "STIS                    hd160617.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10070.0,
+              318817.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4917.1
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-62.39",
+      "pm_dec_mas_yr": "-393.23",
+      "radial_velocity_km_s": "+100",
+      "variability_pct": null
+    },
+    {
+      "name": "HD163466",
+      "aliases": [],
+      "ra_j2000": "17:52:25.376",
+      "dec_j2000": "+60:23:46.94",
+      "ra_deg": 268.1057333333,
+      "dec_deg": 60.3963722222,
+      "V_mag": 6.85,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A6V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd163466_stis_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd163466_stis_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "dd31c97d9beff0d278379916171d941b34a1c77dd57cedebafe8afe978876497",
+          "sha256": "21d4080ba8cd31ea684c488985959d923edfbe0ba2238c8c2cecd3bd72e2c19c",
+          "bytes": 129600,
+          "samples": 3756,
+          "wavelength_min_A": 1140.096,
+          "wavelength_max_A": 10119.546,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD163466",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10120.0,
+              "STIS                    hd163466.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319794.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4907.3
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-2.73",
+      "pm_dec_mas_yr": "42.67",
+      "radial_velocity_km_s": "-16",
+      "variability_pct": "0.17"
+    },
+    {
+      "name": "HD165459",
+      "aliases": [],
+      "ra_j2000": "18:02:30.741",
+      "dec_j2000": "+58:37:38.16",
+      "ra_deg": 270.6280875,
+      "dec_deg": 58.6272666667,
+      "V_mag": 6.86,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A4V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd165459_stisnic_007_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd165459_stisnic_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "1165ae77f62f299d940663398287a675a50ea325ea405f84f23e7a1b50e6dd2b",
+          "sha256": "5de48acbaa46bda714ffcec7134cdb6b3e7f5454d56974bfccbb317930c6aacf",
+          "bytes": 138240,
+          "samples": 4092,
+          "wavelength_min_A": 1140.149,
+          "wavelength_max_A": 24076.445,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD165459",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10160.0,
+              "STIS                    hd165459.mrg"
+            ],
+            [
+              10160.0,
+              24100.0,
+              "NICMOS                  hd165459.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              24100.0,
+              318966.0,
+              "Meszaros et al. 2024    BOSZ R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4916.7
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-13.06",
+      "pm_dec_mas_yr": "24.61",
+      "radial_velocity_km_s": "-19.2",
+      "variability_pct": null
+    },
+    {
+      "name": "HD167060",
+      "aliases": [],
+      "ra_j2000": "18:17:44.143",
+      "dec_j2000": "-61:42:31.62",
+      "ra_deg": 274.4339291667,
+      "dec_deg": -61.7087833333,
+      "V_mag": 8.92,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G3V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd167060_stis_006_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd167060_stis_006.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "494b93891c8ffaed45c63f64a2459853f13eb8e85d944f01c855d2c4c9551df3",
+          "sha256": "d415e9fa0f0a7abeb03c21fb419ce21dc2d402fc7693a077e311d438a9ac5c08",
+          "bytes": 97920,
+          "samples": 2811,
+          "wavelength_min_A": 1710.745,
+          "wavelength_max_A": 10118.059,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD167060",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd167060.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318727.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4889.3
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "88.52",
+      "pm_dec_mas_yr": "-145.15",
+      "radial_velocity_km_s": "+15.2",
+      "variability_pct": "<0.09"
+    },
+    {
+      "name": "LTT7379",
+      "aliases": [],
+      "ra_j2000": "18:36:26.29",
+      "dec_j2000": "-44:18:33.0",
+      "ra_deg": 279.1095416667,
+      "dec_deg": -44.3091666667,
+      "V_mag": 10.23,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/ltt7379.html",
+      "other_magnitude": null,
+      "spectral_type": "G0",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/ltt7379.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fltt7379.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fltt7379.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "6364b798170476b71089ad4a704fc8312575e9adad78d637d4996fced540bfa9",
+          "sha256": "6364b798170476b71089ad4a704fc8312575e9adad78d637d4996fced540bfa9",
+          "bytes": 8896,
+          "samples": 139,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10200.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD172728",
+      "aliases": [],
+      "ra_j2000": "18:37:33.517",
+      "dec_j2000": "+62:31:35.67",
+      "ra_deg": 279.3896541667,
+      "dec_deg": 62.526575,
+      "V_mag": 5.74,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A0V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd172728_stis_004_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd172728_stis_004.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "254ac547713a885a5ca6127a6ea529ed7d2a61ca986b003b8949c5de26f93bdd",
+          "sha256": "b2df7ac2a4a5ceb3b8d393d675e06c5ec76f80f0aa4a8315c76e81097573de7e",
+          "bytes": 97920,
+          "samples": 2841,
+          "wavelength_min_A": 1668.58,
+          "wavelength_max_A": 10111.327,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD172728",
+          "observed_segments_A": [
+            [
+              1668.0,
+              10115.0,
+              "STIS                    hd172728.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10115.0,
+              319800.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4907.3
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-8.98",
+      "pm_dec_mas_yr": "49.58",
+      "radial_velocity_km_s": "-10.5",
+      "variability_pct": null
+    },
+    {
+      "name": "HD180609",
+      "aliases": [],
+      "ra_j2000": "19:12:47.200",
+      "dec_j2000": "+64:10:37.17",
+      "ra_deg": 288.1966666667,
+      "dec_deg": 64.1769916667,
+      "V_mag": 9.42,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "A0V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd180609_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd180609_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "252a326291f3c8fca6ade7e23f57ed4d803a943a1524047730320ba94811e031",
+          "sha256": "47eb5c20f64592c6e5a014e0ca25f36d6ef7e93c4d6a94c0737aa18d34429b60",
+          "bytes": 129600,
+          "samples": 3755,
+          "wavelength_min_A": 1140.464,
+          "wavelength_max_A": 10118.64,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD180609",
+          "observed_segments_A": [
+            [
+              1140.0,
+              10120.0,
+              "STIS                    hd180609.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319811.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4901.8
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-3.06",
+      "pm_dec_mas_yr": "-7.79",
+      "radial_velocity_km_s": null,
+      "variability_pct": "<0.13"
+    },
+    {
+      "name": "16 CYG B",
+      "aliases": [
+        "HD186427"
+      ],
+      "ra_j2000": "19:41:51.973",
+      "dec_j2000": "+50:31:03.09",
+      "ra_deg": 295.4665541667,
+      "dec_deg": 50.517525,
+      "V_mag": 6.2,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G3V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/16cygb_stis_005_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/16cygb_stis_005.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "3c59cabbc70c84ea9d412b7fac6559404883f2535ca710425be33f0d65e56dc9",
+          "sha256": "2e63fbd5c5e45355699bb65610bc1c46bc5c482a535594ad1467f4ff77468588",
+          "bytes": 97920,
+          "samples": 2810,
+          "wavelength_min_A": 1710.427,
+          "wavelength_max_A": 10119.974,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "16CYGB",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    16cygb.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318956.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4914.3
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-134.79",
+      "pm_dec_mas_yr": "-162.49",
+      "radial_velocity_km_s": "-27.7",
+      "variability_pct": "<0.21"
+    },
+    {
+      "name": "HD 338808",
+      "aliases": [
+        "BD+25 3941"
+      ],
+      "ra_j2000": "19:44:26.139",
+      "dec_j2000": "+26:13:16.68",
+      "ra_deg": 296.1089125,
+      "dec_deg": 26.2213,
+      "V_mag": 10.47,
+      "V_mag_source": "https://simbad.harvard.edu/simbad/sim-id?Ident=HD+338808",
+      "other_magnitude": null,
+      "spectral_type": "sdB0.5VIpHe9",
+      "metadata_sources": [
+        "https://simbad.harvard.edu/simbad/sim-id?Ident=HD+338808"
+      ],
+      "spectra": [
+        {
+          "path": "bd253941_irscal.dat",
+          "source_url": "https://raw.githubusercontent.com/iraf-community/iraf/v2.18.1/noao/lib/onedstds/irscal/bd253941.dat",
+          "collection": "irscal",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "304585f0d9561f0be69a392687bf93c1a1a1afd221f454791685d1b910fdf44e",
+          "sha256": "304585f0d9561f0be69a392687bf93c1a1a1afd221f454791685d1b910fdf44e",
+          "bytes": 1244,
+          "samples": 78,
+          "wavelength_min_A": 3200.0,
+          "wavelength_max_A": 8370.0,
+          "wavelength_medium": "air",
+          "flux_unit": "AB mag",
+          "operation": "as_distributed",
+          "stage04_format": "iraf_ab"
+        }
+      ],
+      "kops_registered_object": "HD338808"
+    },
+    {
+      "name": "HR7596",
+      "aliases": [],
+      "ra_j2000": "19:54:44.80",
+      "dec_j2000": "+00:16:24.6",
+      "ra_deg": 298.6866666667,
+      "dec_deg": 0.2735,
+      "V_mag": 5.62,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr7596.html",
+      "other_magnitude": null,
+      "spectral_type": "A0III",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr7596.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr7596.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr7596.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "8287b3d51864b253d6c5fabc109dfb5d1f4426275c4945455879a0b936f881e6",
+          "sha256": "8287b3d51864b253d6c5fabc109dfb5d1f4426275c4945455879a0b936f881e6",
+          "bytes": 28544,
+          "samples": 446,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10420.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD185975",
+      "aliases": [],
+      "ra_j2000": "20:28:18.740",
+      "dec_j2000": "-87:28:19.94",
+      "ra_deg": 307.0780833333,
+      "dec_deg": -87.4722055556,
+      "V_mag": 8.1,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G3V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd185975_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd185975_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "c20a29d2444c2e14c05e437d2a8a0b9dace25fa083fa66e811c751dea1814e22",
+          "sha256": "04a2843b27b5945bb951709523d598d6770ec0538b0d50ef61988a87a0968e9e",
+          "bytes": 97920,
+          "samples": 2811,
+          "wavelength_min_A": 1710.357,
+          "wavelength_max_A": 10117.188,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD185975",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd185975.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318965.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4916.7
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "169.76",
+      "pm_dec_mas_yr": "-56.99",
+      "radial_velocity_km_s": "-19",
+      "variability_pct": null
+    },
+    {
+      "name": "HR7950",
+      "aliases": [],
+      "ra_j2000": "20:47:40.55",
+      "dec_j2000": "-09:29:44.7",
+      "ra_deg": 311.9189583333,
+      "dec_deg": -9.49575,
+      "V_mag": 3.78,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr7950.html",
+      "other_magnitude": null,
+      "spectral_type": "A1V",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr7950.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr7950.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr7950.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "15aa115e67eb1063b3a31a90d460775e811cc9f9cae66fe6f62f240e1372f9c3",
+          "sha256": "15aa115e67eb1063b3a31a90d460775e811cc9f9cae66fe6f62f240e1372f9c3",
+          "bytes": 28480,
+          "samples": 445,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10404.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD200775",
+      "aliases": [],
+      "ra_j2000": "21:01:36.921",
+      "dec_j2000": "+68:09:47.79",
+      "ra_deg": 315.4038375,
+      "dec_deg": 68.163275,
+      "V_mag": 7.43,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "B2Ve",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd200775_stis_001.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd200775_stis_001.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "4d0efaca193255f692b5b652f98152c4f19bffdf6f13f2b9162b6ba5dae5d858",
+          "sha256": "4d0efaca193255f692b5b652f98152c4f19bffdf6f13f2b9162b6ba5dae5d858",
+          "bytes": 97920,
+          "samples": 2866,
+          "wavelength_min_A": 1669.456,
+          "wavelength_max_A": 10228.637,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "HD200775",
+          "observed_segments_A": [
+            [
+              1669.0,
+              10228.0,
+              "STIS                    hd200775.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4838.7
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "7.60",
+      "pm_dec_mas_yr": "-2.82",
+      "radial_velocity_km_s": "-3.4",
+      "variability_pct": null
+    },
+    {
+      "name": "HD200654",
+      "aliases": [],
+      "ra_j2000": "21:06:34.751",
+      "dec_j2000": "-49:57:50.28",
+      "ra_deg": 316.6447958333,
+      "dec_deg": -49.9639666667,
+      "V_mag": 9.11,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd200654_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd200654_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "883010b3ead7e4de0cf365e08287a270e0a8e1f480a9b553cdd0a829b6933c90",
+          "sha256": "4003398ae643ef42b7ac7a962413d54510313797ad5468bc3273990b7d287ea3",
+          "bytes": 97920,
+          "samples": 2810,
+          "wavelength_min_A": 1710.052,
+          "wavelength_max_A": 10119.123,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD200654",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd200654.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318938.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4914.3
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "193.94",
+      "pm_dec_mas_yr": "-273.89",
+      "radial_velocity_km_s": "-45",
+      "variability_pct": null
+    },
+    {
+      "name": "HD205905",
+      "aliases": [],
+      "ra_j2000": "21:39:10.151",
+      "dec_j2000": "-27:18:23.67",
+      "ra_deg": 324.7922958333,
+      "dec_deg": -27.306575,
+      "V_mag": 6.74,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G2V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd205905_stis_010_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd205905_stis_010.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "8065b127b21380880bc185cb75e0e9633a0cf065e1ad0354387fef0f74138295",
+          "sha256": "657f1009111f9da38ecbe32846eb8f33d3e1225ef6db6e6cb9743994320e1335",
+          "bytes": 97920,
+          "samples": 2810,
+          "wavelength_min_A": 1710.511,
+          "wavelength_max_A": 10116.436,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD205905",
+          "observed_segments_A": [
+            [
+              1710.0,
+              10120.0,
+              "STIS                    hd205905.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              318967.0,
+              "Meszaros et al. 2024    BOSZ2023 R=500 Model"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4885.8
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "384.10",
+      "pm_dec_mas_yr": "-83.96",
+      "radial_velocity_km_s": "-17",
+      "variability_pct": "0.26"
+    },
+    {
+      "name": "BD+28 4211",
+      "aliases": [
+        "WD2148+286",
+        "BD+28d4211"
+      ],
+      "ra_j2000": "21:51:11.022",
+      "dec_j2000": "+28:51:50.37",
+      "ra_deg": 327.795925,
+      "dec_deg": 28.8639916667,
+      "V_mag": 10.51,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "sdO",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://www.eso.org/sci/observing/tools/standards/spectra/bd28d4211.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/bd_28d4211_stis_005.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd_28d4211_stis_005.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "419dc411ba2bef70951d273e2d89ac6d7db8b537b28612b4c26d2cd8b944a527",
+          "sha256": "419dc411ba2bef70951d273e2d89ac6d7db8b537b28612b4c26d2cd8b944a527",
+          "bytes": 126720,
+          "samples": 3748,
+          "wavelength_min_A": 1140.6,
+          "wavelength_max_A": 10242.718,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "BD28D4211",
+          "observed_segments_A": [
+            [
+              1140.0,
+              2085.0,
+              "FOS BLUE                BD_28D4211_fos_003"
+            ],
+            [
+              2085.0,
+              3300.0,
+              "FOS RED                 BD_28D4211_fos_003"
+            ],
+            [
+              3300.0,
+              3875.0,
+              "FOS BLUE                BD_28D4211_fos_003"
+            ],
+            [
+              3875.0,
+              5322.0,
+              "OKE CORR TO FOS FLUX    BD_28D4211_fos_003"
+            ],
+            [
+              5322.0,
+              10242.0,
+              "STIS                    bd_28d4211.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4728.1
+        },
+        {
+          "path": "eso/okestan/fbd28d4211.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/okestan/fbd28d4211.dat",
+          "collection": "okestan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "e372ee54fda17938a222fa5ed4c7ca1df3249cc0402cddcd625bfd8d83588f65",
+          "sha256": "e372ee54fda17938a222fa5ed4c7ca1df3249cc0402cddcd625bfd8d83588f65",
+          "bytes": 240064,
+          "samples": 3751,
+          "wavelength_min_A": 3200.0,
+          "wavelength_max_A": 9200.0,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ],
+      "calspec_table": "1b",
+      "pm_ra_cosdec_mas_yr": "-34.73",
+      "pm_dec_mas_yr": "-56.85",
+      "radial_velocity_km_s": null,
+      "variability_pct": null
+    },
+    {
+      "name": "BD+25d4655",
+      "aliases": [],
+      "ra_j2000": "21:59:42.02",
+      "dec_j2000": "+26:25:58.1",
+      "ra_deg": 329.9250833333,
+      "dec_deg": 26.4328055556,
+      "V_mag": 9.76,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/bd25d4655.html",
+      "other_magnitude": null,
+      "spectral_type": "O",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/bd25d4655.html"
+      ],
+      "spectra": [
+        {
+          "path": "bd_25d4655_002.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/calspec/bd_25d4655_002.fits",
+          "collection": "historical",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "d5ab550ce19a37b9f93adbaa3a0e377fe48fa6cbf0050669929ad24bfc919c37",
+          "sha256": "d5ab550ce19a37b9f93adbaa3a0e377fe48fa6cbf0050669929ad24bfc919c37",
+          "bytes": 109440,
+          "samples": 5111,
+          "wavelength_min_A": 1148.6,
+          "wavelength_max_A": 9202.53,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "BD+25D4655",
+          "observed_segments_A": [
+            [
+              1148.6,
+              3198.3,
+              "IUE       bd_25d4655_006.tab"
+            ],
+            [
+              3200.0,
+              9200.0,
+              "OKE DBSP  bd_25d4655_007.tab"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 5000.0
+        },
+        {
+          "path": "eso/okestan/fbd25d4655.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/okestan/fbd25d4655.dat",
+          "collection": "okestan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "a1da5e11356dbbdda2eab84e5d7e8c6ca7902037332d9c877b117726a2af589c",
+          "sha256": "a1da5e11356dbbdda2eab84e5d7e8c6ca7902037332d9c877b117726a2af589c",
+          "bytes": 240064,
+          "samples": 3751,
+          "wavelength_min_A": 3200.0,
+          "wavelength_max_A": 9200.0,
+          "wavelength_medium": null,
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": null,
+          "stage04_good_width_4000_9000_A": null
+        }
+      ],
+      "kops_registered_object": "bd254655"
+    },
+    {
+      "name": "HD209458",
+      "aliases": [],
+      "ra_j2000": "22:03:10.773",
+      "dec_j2000": "+18:53:03.55",
+      "ra_deg": 330.7948875,
+      "dec_deg": 18.8843194444,
+      "V_mag": 7.65,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "G0V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/hd209458_stisnic_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/hd209458_stisnic_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "c36c285356eccf25260e07b9fa096556056e1416cb8c5e80a670645557d6e348",
+          "sha256": "74e56c32d532de5c391a2426dddd148711478928b48276b6d634e86c6857b773",
+          "bytes": 80640,
+          "samples": 2229,
+          "wavelength_min_A": 2904.866,
+          "wavelength_max_A": 24913.442,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "HD209458",
+          "observed_segments_A": [
+            [
+              2904.0,
+              10140.0,
+              "STIS                    HD209458.MRG"
+            ],
+            [
+              10140.0,
+              24920.0,
+              "NICMOS                  hd209458.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              24920.0,
+              2999536.0,
+              "Kurucz Special Model    hd209458-500.kz"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4866.0
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "29.58",
+      "pm_dec_mas_yr": "-17.89",
+      "radial_velocity_km_s": "-15",
+      "variability_pct": null
+    },
+    {
+      "name": "BD+17 4708",
+      "aliases": [],
+      "ra_j2000": "22:11:31.375",
+      "dec_j2000": "+18:05:34.16",
+      "ra_deg": 332.8807291667,
+      "dec_deg": 18.0928222222,
+      "V_mag": 9.47,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "sdF8",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html"
+      ],
+      "spectra": [
+        {
+          "path": "bd_17d4708_stisnic_007.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/bd_17d4708_stisnic_007.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "3db81e3d5973e17b2c7041aa1c6b5bde71a531db8aa2e614163b5866a2262837",
+          "sha256": "3db81e3d5973e17b2c7041aa1c6b5bde71a531db8aa2e614163b5866a2262837",
+          "bytes": 106560,
+          "samples": 3159,
+          "wavelength_min_A": 1710.575,
+          "wavelength_max_A": 24787.424,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "target_id": "BD+17D4708",
+          "observed_segments_A": [
+            [
+              1701.0,
+              10160.0,
+              "STIS                    bd17d4708.mrg"
+            ],
+            [
+              10160.0,
+              24787.0,
+              "NICMOS                  bd+17d4708.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4912.2
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "506.37",
+      "pm_dec_mas_yr": "60.49",
+      "radial_velocity_km_s": "-291",
+      "variability_pct": null,
+      "kops_registered_object": "bd174708"
+    },
+    {
+      "name": "10 LAC",
+      "aliases": [
+        "HR 8622",
+        "HD 214680"
+      ],
+      "ra_j2000": "22:39:15.679",
+      "dec_j2000": "+39:03:00.97",
+      "ra_deg": 339.8153291667,
+      "dec_deg": 39.0502694444,
+      "V_mag": 4.88,
+      "V_mag_source": "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+      "other_magnitude": null,
+      "spectral_type": "O9V",
+      "metadata_sources": [
+        "https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html",
+        "https://simbad.harvard.edu/simbad/sim-id?Ident=HD+214680"
+      ],
+      "spectra": [
+        {
+          "path": "calspec/10lac_stis_008_observed.fits",
+          "source_url": "https://archive.stsci.edu/hlsps/reference-atlases/cdbs/current_calspec/10lac_stis_008.fits",
+          "collection": "current",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "d434da7eb099db6af86d29b44d526aecaacfcb66e584675e110e83442a5271ae",
+          "sha256": "19f213cbb96a05acb3117e79605771749db480b25d9d473503ef92ccdec12190",
+          "bytes": 112320,
+          "samples": 3284,
+          "wavelength_min_A": 1148.6,
+          "wavelength_max_A": 10116.039,
+          "wavelength_medium": "vacuum",
+          "flux_unit": "erg s-1 cm-2 Angstrom-1",
+          "operation": "retained_observed_ranges",
+          "target_id": "10LAC",
+          "observed_segments_A": [
+            [
+              1148.0,
+              1672.0,
+              "IUE*1.033               10_lac_004.tab"
+            ],
+            [
+              1672.0,
+              10120.0,
+              "STIS                    10lac.mrg"
+            ]
+          ],
+          "model_segments_removed_A": [
+            [
+              10120.0,
+              319000.0,
+              "Hubeny Model            NLTE R=5000"
+            ]
+          ],
+          "stage04_format": "calspec",
+          "stage04_good_width_4000_9000_A": 4906.9
+        }
+      ],
+      "calspec_table": "1a",
+      "pm_ra_cosdec_mas_yr": "-0.32",
+      "pm_dec_mas_yr": "-5.46",
+      "radial_velocity_km_s": "-10",
+      "variability_pct": "<0.23"
+    },
+    {
+      "name": "HR8634",
+      "aliases": [],
+      "ra_j2000": "22:41:27.64",
+      "dec_j2000": "+10:49:53.2",
+      "ra_deg": 340.3651666667,
+      "dec_deg": 10.8314444444,
+      "V_mag": 3.4,
+      "V_mag_source": "https://www.eso.org/sci/observing/tools/standards/spectra/hr8634.html",
+      "other_magnitude": null,
+      "spectral_type": "B8V",
+      "metadata_sources": [
+        "https://www.eso.org/sci/observing/tools/standards/spectra/hr8634.html"
+      ],
+      "spectra": [
+        {
+          "path": "eso/ctiostan/fhr8634.dat",
+          "source_url": "https://ftp.eso.org/pub/usg/standards/ctiostan/fhr8634.dat",
+          "collection": "ctiostan",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "0735e48782d93e2e2a6d888c2913c0eca7362ad61ba76fc122bd0e90b0d61bcf",
+          "sha256": "0735e48782d93e2e2a6d888c2913c0eca7362ad61ba76fc122bd0e90b0d61bcf",
+          "bytes": 28544,
+          "samples": 446,
+          "wavelength_min_A": 3300.0,
+          "wavelength_max_A": 10420.0,
+          "wavelength_medium": "air",
+          "flux_unit": "1e-16 erg s-1 cm-2 Angstrom-1",
+          "operation": "as_distributed",
+          "stage04_format": "eso",
+          "stage04_good_width_4000_9000_A": 5000.0
+        }
+      ]
+    },
+    {
+      "name": "HD 217086",
+      "aliases": [],
+      "ra_j2000": "22:56:47.189",
+      "dec_j2000": "+62:43:37.66",
+      "ra_deg": 344.1966208333,
+      "dec_deg": 62.7271277778,
+      "V_mag": 7.66,
+      "V_mag_source": "https://simbad.harvard.edu/simbad/sim-id?Ident=HD+217086",
+      "other_magnitude": null,
+      "spectral_type": "O7Vnn((f))z",
+      "metadata_sources": [
+        "https://simbad.harvard.edu/simbad/sim-id?Ident=HD+217086"
+      ],
+      "spectra": [
+        {
+          "path": "hd217086_irscal.dat",
+          "source_url": "https://raw.githubusercontent.com/iraf-community/iraf/v2.18.1/noao/lib/onedstds/irscal/hd217086.dat",
+          "collection": "irscal",
+          "retrieved_on": "2026-12-06",
+          "source_sha256": "6e91bc2dead87172cf6a8cd45580f4111e98b766ee1b98077552cad0dfdffd84",
+          "sha256": "6e91bc2dead87172cf6a8cd45580f4111e98b766ee1b98077552cad0dfdffd84",
+          "bytes": 1162,
+          "samples": 78,
+          "wavelength_min_A": 3200.0,
+          "wavelength_max_A": 8370.0,
+          "wavelength_medium": "air",
+          "flux_unit": "AB mag",
+          "operation": "as_distributed",
+          "stage04_format": "iraf_ab"
+        }
+      ],
+      "kops_registered_object": "HD217086"
+    }
+  ]
+}

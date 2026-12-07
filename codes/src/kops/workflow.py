@@ -17,6 +17,7 @@ class ExtractionSession:
     frame: object = field(default=None, init=False, repr=False)
     trace: object = field(default=None, init=False, repr=False)
     spectrum: object = field(default=None, init=False, repr=False)
+    nightly: bool = field(default=False, kw_only=True)
     trace_config: TraceConfig | None = field(default=None, init=False)
     attempt: TraceAttempt = field(default_factory=TraceAttempt, init=False, repr=False)
     paths: dict = field(default_factory=dict, init=False)
@@ -106,8 +107,10 @@ class ExtractionSession:
         directory = Path(self.configuration['output_dir'])
         stem = Path(self.configuration['input']).stem
         relative = Path('trace_failures')/(stem+'.png')
+        if self.nightly:
+            relative = Path('figures')/'02_extract'/relative
         with product_update(directory) as stage:
-            (stage/relative.parent).mkdir()
+            (stage/relative.parent).mkdir(parents=True)
             figure = self.trace_failure_figure(error)
             try:
                 figure.savefig(stage/relative, dpi=150)
@@ -121,12 +124,12 @@ class ExtractionSession:
             raise ValueError('A successful extraction is required before saving')
         self.paths = write_products(self.spectrum, self.configuration['output_dir'],
             trace_config=None if self.configuration.get('trace_from') else self.trace_config,
-            configuration=self.configuration, make_plot=make_plot, frame=self.frame)
+            configuration=self.configuration, make_plot=make_plot, frame=self.frame, nightly=self.nightly)
         return self.paths
 
 
-def run_extraction(configuration, *, config_parent=Path.cwd(), make_plot=True):
-    session = ExtractionSession(configuration, config_parent)
+def run_extraction(configuration, *, config_parent=Path.cwd(), make_plot=True, nightly=False):
+    session = ExtractionSession(configuration, config_parent, nightly=nightly)
     session.load_input()
     try:
         session.fit_trace()

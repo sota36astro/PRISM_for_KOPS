@@ -53,7 +53,6 @@ class FluxTrial:
     day: str
     run_id: str
     root: Path
-    output: Path
     standard: dict
     inputs: list
     reference: Path
@@ -69,6 +68,14 @@ class FluxTrial:
     standard_checks: dict
     coadd: bool
     coadd_exclude: set
+
+    @property
+    def output(self):
+        return self.root/'result'
+
+    @property
+    def records_dir(self):
+        return self.root/'04_flux'
 
     @property
     def figure(self):
@@ -111,9 +118,10 @@ def read_exposure(job, directory, latest, day):
         raise ValueError('Stage 03 product and current stage 01 input do not match')
     qa = json.loads((directory/row['products']['qa']).read_text())
     parent = Path(qa['spectrum'])
-    if (header.get('PARFILE') != parent.name or sha256(parent) != qa['spectrum_sha']
-            or sha256(qa['lamp']) != qa['lamp_sha']):
-        raise ValueError('Stage 03 parent spectrum or comparison lamp changed')
+    if header.get('PARFILE') != parent.name or sha256(parent) != qa['spectrum_sha']:
+        raise ValueError('Stage 02 spectrum changed after wavelength calibration. Rerun stage 03.')
+    if sha256(qa['lamp']) != qa['lamp_sha']:
+        raise ValueError('Comparison lamp changed after wavelength calibration. Rerun stage 03.')
     exptime = float(header['EXPTIME'])
     if not np.isfinite(exptime) or exptime <= 0:
         raise ValueError('Exposure time must be positive')
@@ -139,7 +147,7 @@ def read_exposure(job, directory, latest, day):
                 good=good, airmass=airmass, setup=instrument_key(original), sha=wave_sha)
 
 
-def select_standards(exposures, selector, registered, coadd):
+def standard_groups(exposures, selector, registered, coadd, excluded):
     standards = [exp for exp in exposures if exp['role'] == 'standard']
     if not standards:
         raise ValueError('No standard exposure has a usable stage 03 product. Check the standard role and stage 03 results.')
@@ -148,26 +156,57 @@ def select_standards(exposures, selector, registered, coadd):
         token = selector.strip().casefold()
         standards = [exp for exp in standards if token in
                      (exp['obj'].casefold(), exp['stem'].casefold(), exp['path'].name.casefold())]
-    elif registered:
+    elif registered is not None:
         standards = [exp for exp in standards if exp['obj'].casefold() in registered]
     if not standards:
         if selector:
             raise ValueError(f'Standard {selector!r} did not match a usable stage 03 standard. Available: {available}')
         raise ValueError(f'No reference registered for stage 03 standards: {available}. Set flux.standards or supply a reference.')
-    objects = {exp['obj'].casefold() for exp in standards}
-    setups = {exp['setup'] for exp in standards}
-    if len(objects) != 1 or len(setups) != 1 or (not coadd and len(standards) != 1):
-        names = ', '.join(e['path'].name for e in standards) or 'none'
+
+    automatic = not selector and registered is not None
+    groups = {}
+    for exp in standards:
+        key = (exp['obj'].casefold(), exp['setup'])
+        if automatic and not coadd:
+            key += (exp['path'],)
+        groups.setdefault(key, []).append(exp)
+    if not automatic and (len(groups) != 1 or (not coadd and len(standards) != 1)):
+        names = ', '.join(exp['path'].name for exp in standards)
         raise ValueError(f'Select a compatible standard OBJECT or exposure with --standard. Matches: {names}')
-    return standards
+    members = [[exp for exp in group if not coadd or exp['path'].name.casefold() not in excluded]
+               for group in groups.values()]
+    if not any(members):
+        raise ValueError('All selected standard exposures were excluded from coaddition')
+    return [group for group in members if group]
 
 
-def standard_calibration(standards, reference, exclude_wave_bit2, ratio_limit):
+def standard_match(standards, targets):
+    """Compare the accepted standard exposures with the same-setup targets."""
+    matches = [exp for exp in targets if exp['setup'] == standards[0]['setup']]
+    differences = {}
+    for field, name, scale in [('mjd', 'time_minutes', 1440.0), ('airmass', 'airmass', 1.0)]:
+        samples = [(exp[field], exp['header']['EXPTIME']) for exp in standards
+                   if exp[field] is not None and np.isfinite(exp[field])]
+        target_values = [exp[field] for exp in matches if exp[field] is not None and np.isfinite(exp[field])]
+        if samples and target_values:
+            values, weights = zip(*samples)
+            center = np.average(values, weights=weights)
+            differences[name] = float(np.median(abs(np.asarray(target_values)-center))*scale)
+        else:
+            differences[name] = None
+    parts = [differences[name]/scale for name, scale in [('time_minutes', 60.0), ('airmass', 0.1)]
+             if differences[name] is not None]
+    return dict(object=standards[0]['obj'], exposures=[exp['path'].name for exp in standards],
+                compatible_targets=len(matches), available_metrics=len(parts),
+                score=sum(parts) if parts else None, **differences)
+
+
+def standard_calibration(standards, reference, exclude_wave_bit2, ratio_limit, *, mask_object=None):
     band_sets = []
     rejected_pixels = {}
     for exp in standards:
         table = exp['table']
-        masks = spectral_masks(table, exp['obj'])
+        masks = spectral_masks(table, mask_object or exp['obj'])
         keep = exp['good'] & ~np.logical_or.reduce(list(masks.values()))
         keep[exp['spikes']] = False
         if exclude_wave_bit2:
@@ -198,6 +237,64 @@ def effective_airmass(exposures):
                             weights=[exp['header']['EXPTIME'] for exp in exposures]))
 
 
+def _standard_response(standards, cfg, registered, parent, exclude_wave_bit2, ratio_limit):
+    standard = standards[0]
+    ref_cfg = registered.get(standard['obj'].casefold(), {})
+    ref_name = cfg.get('reference') or ref_cfg.get('path')
+    if not ref_name:
+        raise ValueError(f'Specify the reference file for {standard["obj"]}')
+    reference = (parent/Path(ref_name).expanduser()).resolve()
+    fmt = cfg.get('reference_format') or (ref_cfg.get('format') if not cfg.get('reference') else None)
+    fmt = fmt or ('calspec' if reference.suffix.lower() in ('.fits','.fit') else 'eso')
+    readers = {'calspec': read_calspec, 'eso': read_eso, 'iraf_ab': read_iraf_ab}
+    if fmt not in readers:
+        raise ValueError(f'Reference format must be one of {list(readers)}')
+    if not reference.is_file():
+        raise ValueError(f'Reference file not found: {reference}')
+    if fmt == 'calspec':
+        identity = str(fits.getheader(reference).get('TARGETID','')).replace(' ','').casefold()
+        expected = str(ref_cfg.get('target_id',standard['obj'])).replace(' ','').casefold()
+        if identity and identity != expected:
+            raise ValueError(f'CALSPEC TARGETID {identity!r} differs from configured {expected!r}')
+    reference_sha = sha256(reference)
+    reference_data = readers[fmt](reference)
+    standards, bands, rejected_pixels, checks = standard_calibration(
+        standards, reference_data, exclude_wave_bit2, ratio_limit, mask_object=ref_cfg.get('mask_object'))
+    fits_by_degree = {}
+    for trial_degree in DEGREES:
+        if len(bands) < trial_degree+3:
+            continue
+        model, predicted = validate_bands(bands, trial_degree)
+        fitted = {b.start: b.recovery(model) for b in bands}
+        fits_by_degree[trial_degree] = Candidate(trial_degree,model,fitted,predicted)
+    if not fits_by_degree:
+        raise ValueError(f'Only {len(bands)} bands survive the masks. Need at least 8 for degree 5.')
+    common = set.intersection(*(set(c.predicted) for c in fits_by_degree.values()))
+    for candidate in fits_by_degree.values():
+        candidate.predicted = {k:v for k,v in candidate.predicted.items() if k in common}
+    if sha256(reference) != reference_sha:
+        raise ValueError('Reference changed while building the response')
+    return standards, bands, rejected_pixels, checks, reference, fmt, reference_sha, fits_by_degree
+
+
+def _flag_spikes(exposures, setup):
+    # Use all exposures of this setup to find recurring detector pixels even
+    # when the caller selects a subset of objects for calibration.
+    candidates = []
+    for exp in exposures:
+        if exp['setup'] != setup:
+            continue
+        candidates.extend(inspect_spikes(exp))
+        exp.pop('frame', None)
+        exp.pop('baseline', None)
+    classify(candidates)
+    for exp in exposures:
+        if exp['setup'] != setup:
+            continue
+        exp['spikes'] = [r['pixel'] for r in candidates if r['exposure'] == exp['stem']
+                         and r['kind'] in ('fixed pixel', 'transient candidate')]
+
+
 def prepare_flux(date, objects=None, *, settings_path=DEFAULT_SETTINGS, output_dir=None, wave_dir=None, options=None):
     plan = plan_night(date, settings_path=settings_path)
     settings, parent, _ = load_settings(settings_path, date=plan.date)
@@ -224,85 +321,89 @@ def prepare_flux(date, objects=None, *, settings_path=DEFAULT_SETTINGS, output_d
     known = {job['object'].casefold() for job in plan.jobs}
     if requested-known:
         raise ValueError(f'Objects not found: {sorted(requested-known)}')
-    wave_dir = Path(wave_dir).expanduser().resolve() if wave_dir else plan.output_dir/'wavelength'
-    latest = latest_wavelength(wave_dir)
+    if wave_dir:
+        wave_dir = Path(wave_dir).expanduser().resolve()
+        if wave_dir.name == '03_wavelength':
+            wave_root = wave_dir.parent
+        else:
+            wave_root = wave_dir
+        legacy_dir = wave_dir
+    else:
+        wave_root = plan.output_dir
+        legacy_dir = wave_root/'wavelength'
+    current_dir = wave_root/'03_wavelength'
+    current = latest_wavelength(wave_root/'records'/'03_wavelength')
+    legacy = latest_wavelength(legacy_dir)
     exposures, unavailable = [], []
     for job in plan.jobs:
+        directory, latest = (current_dir, current) if Path(job['input']).stem in current else (legacy_dir, legacy)
         try:
-            exposures.append(read_exposure(job, wave_dir, latest, plan.date))
+            exposures.append(read_exposure(job, directory, latest, plan.date))
         except _MISSING as exc:
             if not requested or job['object'].casefold() in requested:
                 unavailable.append(dict(object=job['object'], source=job['input'], status='skipped', reason=str(exc)))
-    standards = select_standards(exposures, cfg.get('standard'), {} if cfg.get('reference') else registered, coadd)
-    standard_candidates = {exp['path'] for exp in standards}
-    if coadd:
-        standards = [exp for exp in standards if exp['path'].name.casefold() not in coadd_exclude]
-    if not standards:
-        raise ValueError('All selected standard exposures were excluded from coaddition')
-    standard = standards[0]
-    ref_cfg = registered.get(standard['obj'].casefold(), {})
-    ref_name = cfg.get('reference') or ref_cfg.get('path')
-    if not ref_name:
-        raise ValueError(f'Specify the reference file for {standard["obj"]}')
-    reference = (parent/Path(ref_name).expanduser()).resolve()
-    fmt = cfg.get('reference_format') or (ref_cfg.get('format') if not cfg.get('reference') else None)
-    fmt = fmt or ('calspec' if reference.suffix.lower() in ('.fits','.fit') else 'eso')
-    readers = {'calspec': read_calspec, 'eso': read_eso, 'iraf_ab': read_iraf_ab}
-    if fmt not in readers:
-        raise ValueError(f'Reference format must be one of {list(readers)}')
-    if not reference.is_file():
-        raise ValueError(f'Reference file not found: {reference}')
-    if fmt == 'calspec':
-        identity = str(fits.getheader(reference).get('TARGETID','')).replace(' ','').casefold()
-        expected = str(ref_cfg.get('target_id',standard['obj'])).replace(' ','').casefold()
-        if identity and identity != expected:
-            raise ValueError(f'CALSPEC TARGETID {identity!r} differs from configured {expected!r}')
-    reference_sha = sha256(reference)
-    reference_data = readers[fmt](reference)
-    # Use all exposures of this setup to find recurring detector pixels even
-    # when the caller selects a subset of objects for calibration.
-    candidates = []
-    for exp in exposures:
-        if exp['setup'] != standard['setup']:
+    selector = cfg.get('standard')
+    automatic = not selector and not cfg.get('reference')
+    groups = standard_groups(exposures, selector, None if cfg.get('reference') else registered,
+                             coadd, coadd_exclude)
+    selected = [exp for exp in exposures if not requested or exp['obj'].casefold() in requested]
+    if automatic and requested and not selected and len(groups) > 1:
+        error = ValueError('No usable stage 03 spectra for the requested targets. Check stage 03 and the night log.')
+        for row in unavailable:
+            error.add_note(f"{Path(row['source']).name}: {row['reason']}")
+        raise error
+    targets = [exp for exp in selected if exp['role'] == 'science'] or (selected if requested else [])
+    if automatic and targets:
+        groups = [group for group in groups if any(exp['setup'] == group[0]['setup'] for exp in targets)]
+        if not groups:
+            raise ValueError('No usable standard has the same instrument setup as the selected targets.')
+
+    evaluated, diagnostics, flagged_setups = [], [], set()
+    for members in groups:
+        setup = members[0]['setup']
+        if setup not in flagged_setups:
+            _flag_spikes(exposures, setup)
+            flagged_setups.add(setup)
+        try:
+            solution = _standard_response(members, cfg, registered, parent, exclude_wave_bit2, ratio_limit)
+        except _MISSING as exc:
+            if not automatic:
+                raise
+            diagnostics.append(dict(object=members[0]['obj'], exposures=[exp['path'].name for exp in members],
+                                    status='rejected', reason=str(exc)))
             continue
-        candidates.extend(inspect_spikes(exp))
-        exp.pop('frame', None)
-        exp.pop('baseline', None)
-    classify(candidates)
-    for exp in exposures:
-        exp['spikes'] = [r['pixel'] for r in candidates if r['exposure'] == exp['stem']
-                         and r['kind'] in ('fixed pixel', 'transient candidate')]
-    standards, bands, rejected_pixels, checks = standard_calibration(
-        standards, reference_data, exclude_wave_bit2, ratio_limit)
+        match = standard_match(solution[0], targets)
+        match.update(status='candidate', degrees=list(solution[-1]))
+        diagnostics.append(match)
+        rank = (degree not in match['degrees'], -match['compatible_targets'], -match['available_metrics'],
+                match['score'] if match['score'] is not None else float('inf'))
+        evaluated.append((rank, match, solution))
+    if not evaluated:
+        error = ValueError('No registered standard could produce a response. See the candidate details in the log.')
+        for item in diagnostics:
+            error.add_note(f"{', '.join(item['exposures'])}: {item['reason']}")
+        raise error
+
+    evaluated.sort(key=lambda item: item[0])
+    rank, match, solution = evaluated[0]
+    if len(evaluated) > 1 and match['score'] is None and evaluated[1][0] == rank:
+        names = ', '.join(sorted({item[1]['object'] for item in evaluated}))
+        raise ValueError(f'No observation time or airmass available to compare standards: {names}. Use --standard.')
+    match['status'] = 'selected'
+    standards, bands, rejected_pixels, checks, reference, fmt, reference_sha, fits_by_degree = solution
+    checks['selection'] = dict(mode='automatic' if automatic else 'manual',
+                               selected=match, candidates=diagnostics, requested_degree=degree)
     standard = standards[0]
     inputs = []
-    for exp in exposures:
-        if requested and exp['obj'].casefold() not in requested and exp['path'] not in standard_candidates:
-            continue
+    for exp in selected:
         if exp['setup'] != standard['setup']:
             unavailable.append(dict(object=exp['obj'], source=str(exp['source']), status='skipped',
                                     reason='instrument configuration differs from selected standard'))
             continue
         inputs.append(exp)
-    fits_by_degree = {}
-    for trial_degree in DEGREES:
-        if len(bands) < trial_degree+3:
-            continue
-        model, predicted = validate_bands(bands, trial_degree)
-        fitted = {b.start: b.recovery(model) for b in bands}
-        fits_by_degree[trial_degree] = Candidate(trial_degree,model,fitted,predicted)
-    if not fits_by_degree:
-        raise ValueError(f'Only {len(bands)} bands survive the masks. Need at least 8 for degree 5.')
-    common = set.intersection(*(set(c.predicted) for c in fits_by_degree.values()))
-    for candidate in fits_by_degree.values():
-        candidate.predicted = {k:v for k,v in candidate.predicted.items() if k in common}
-    output, _ = nightly_output(plan.date, settings_path, output_dir or plan.output_dir/'flux')
-    root = plan.output_dir if output_dir is None else output
-    if not output.is_relative_to(root):
-        raise ValueError('Flux output must stay under the nightly output root')
-    if sha256(reference) != reference_sha:
-        raise ValueError('Reference changed while building the response')
-    return FluxTrial(plan.date,plan.run_id,root,output,standard,inputs,reference,fmt,reference_sha,
+
+    root, _ = nightly_output(plan.date, settings_path, output_dir)
+    return FluxTrial(plan.date,plan.run_id,root,standard,inputs,reference,fmt,reference_sha,
                      bands, fits_by_degree, degree, exclude_wave_bit2, unavailable, rejected_pixels,
                      standards, checks, coadd, coadd_exclude)
 
@@ -474,5 +575,8 @@ def apply_flux(trial, degree=None):
                       exclude_wave_bit2=trial.exclude_wave_bit2, atmospheric_extinction=False, telluric=False,
                       status='PROVISIONAL', comparison_figure=str(trial.figure),
                       masked_standard_pixels=trial.masked_standard_pixels, results=results, **summary)
-        (stage/f'flux_run_{trial.run_id}.json').write_text(json.dumps(record,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+        records = transaction/trial.records_dir.relative_to(trial.root)
+        records.mkdir(parents=True, exist_ok=True)
+        (records/f'flux_run_{trial.run_id}.json').write_text(
+            json.dumps(record, indent=2, ensure_ascii=False, allow_nan=False)+'\n')
     return results

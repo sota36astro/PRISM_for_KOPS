@@ -80,8 +80,9 @@ def comparison_parser(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--workdir',type=Path,default=project.parent/'workdir')
     parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--feige34',type=Path,default=project/'reference_data/standards/feige34_stis_006.fits')
-    parser.add_argument('--hr718',type=Path,default=project/'test_outputs/flux_reference_review/fhr718.dat')
+    parser.add_argument('--feige34', type=Path, required=True,
+                        help='Local CALSPEC feige34_stis_006.fits for the historical comparison')
+    parser.add_argument('--hr718',type=Path,default=project/'reference_data/standards/fhr718.dat')
     return parser
 
 

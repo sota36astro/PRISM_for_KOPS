@@ -18,9 +18,11 @@ def extraction_path(directory, source_stem, *, allow_legacy=False):
 
 def preprocess_index(directory):
     """Prefer the current preprocessing index, including when old products coexist."""
-    current = directory/'stage01_index.json'
-    legacy = directory/'stage0_index.json'
-    return legacy if not current.exists() and legacy.exists() else current
+    current = directory/'records'/'01_preprocess'/'stage01_index.json'
+    for path in (current, directory/'stage01_index.json', directory/'stage0_index.json'):
+        if path.is_file():
+            return path
+    return current
 
 
 @contextmanager

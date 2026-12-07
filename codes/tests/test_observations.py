@@ -93,7 +93,7 @@ def test_local_settings_and_workdir_dark_product_priority(layout):
     # Dark-subtracted input and output can share workdir while raw data stay protected.
     batch = run_night(plan, make_plot=False)
     assert all(record.error is None for record in batch.records)
-    assert (work/'A_d1_a.fits').exists()
+    assert (work/'02_extract'/'A_d1_a.fits').exists()
     assert preferred.exists()
 
 
@@ -107,12 +107,13 @@ def test_batch_continues_after_load_failure_and_preserves_existing_outputs(layou
     assert sum(row['status'] == 'saved' for row in records) == 3
     failed = next(row for row in records if row['object'] == 'broken')
     assert failed['status'] == 'load_input_failed'
-    assert not (plan.output_dir/'broken_a.fits').exists()
+    assert not (plan.spectrum_dir/'broken_a.fits').exists()
     assert not (plan.output_dir/'A').exists()  # Every object shares the night directory.
+    assert batch.manifest.parent == root/'workdir/261130/records/02_extract'
     report = json.loads(batch.manifest.read_text())
     assert len(report['results']) == 4
     assert all(sha256(path) == checksum for path, checksum in before.items())
-    saved = plan.output_dir/'A_d1_a.fits'
+    saved = plan.spectrum_dir/'A_d1_a.fits'
     again = run_night(plan_night('261130', settings_path=settings), make_plot=False)
     assert sum(r.status == 'saved' for r in again.records) == 3
     assert saved.is_file()
@@ -130,14 +131,29 @@ def test_cli_date_list_and_multiple_objects(layout, capsys):
     assert main(['261130', '--settings', str(settings), '--objects', 'A', 'HR718', '--list']) == 0
     assert not (root/'workdir').exists()
     assert main(['261130', '--settings', str(settings), '--objects', 'HR718', '--no-plot']) == 0
-    products = list((root/'workdir/261130').glob('*_a.fits'))
+    products = list((root/'workdir/261130/02_extract').glob('*_a.fits'))
     assert [path.name for path in products] == ['HR718_d1_a.fits']
     assert main(['261130', '--settings', str(settings), '--objects', 'typo']) == 2
     terminal = capsys.readouterr()
     assert 'Objects not found' not in terminal.out + terminal.err
     log = (root/'workdir/261130/KOPS_reduction_261130.log').read_text()
     assert 'Objects not found' in log and 'HR718_d1.fits' in log
-    assert log.count('終了コード') == 2 and 'トレース推定' in terminal.out
+    assert log.count('Exit code:') == 2 and 'Fitting spectral traces' in terminal.out
+    assert 'Python:' in log and 'Python:' not in terminal.out + terminal.err
+
+
+def test_cli_review_opens_the_requested_exposure(layout, monkeypatch):
+    root, settings, _ = layout
+    opened = []
+
+    def show_figure(console, path, *, label):
+        assert Path(path).is_file()
+        opened.append((Path(path), label))
+
+    monkeypatch.setattr('kops.reduction_log.ReductionConsole.show_figure', show_figure)
+    status = main(['261130', '--settings', str(settings), '--objects', 'A', '--review', 'A_d2.fits'])
+    assert status == 0
+    assert opened == [(root/'workdir/261130/figures/02_extract/A_d2_diagnostics.png', 'Extraction plot')]
 
 
 def test_output_cannot_enter_raw_tree(layout):
@@ -181,8 +197,9 @@ def test_trace_failure_plot_is_reported_without_a_spectrum(layout, tmp_path, cap
     row, = json.loads(batch.manifest.read_text())['results']
     assert row['status'] == 'fit_trace_failed' and 'edge' in row['error']
     path = Path(row['products']['trace_failure'])
+    assert path == plan.output_dir/'figures/02_extract/trace_failures/HR718_d1.png'
     assert path.read_bytes().startswith(b'\x89PNG')
-    assert not list(plan.output_dir.glob('*_a.fits'))
+    assert not list(plan.spectrum_dir.glob('*_a.fits'))
     session = batch.records[0].session
     assert session.attempt.seed == 1 and session.attempt.window == (0, 14)
     assert not session.attempt.bin_snr

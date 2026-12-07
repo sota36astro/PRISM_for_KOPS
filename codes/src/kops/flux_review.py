@@ -8,7 +8,7 @@ from matplotlib import pyplot as plt
 import numpy as np
 
 from .flux_masks import TELLURIC
-from .flux_workflow import DEGREES, FluxDQ
+from .flux_workflow import DEGREES, FluxDQ, flux_arrays
 from .products import product_update
 
 COLORS = {5: '#09748a', 6: '#cc5128', 7: '#7253a2'}
@@ -65,6 +65,9 @@ def save_comparison(trial):
             png = transaction/trial.figure.relative_to(trial.root)
             png.parent.mkdir(parents=True, exist_ok=True)
             fig.savefig(png, dpi=140)
+            records = transaction/trial.records_dir.relative_to(trial.root)
+            records.mkdir(parents=True, exist_ok=True)
+            comparison = records/png.name
             report = dict(date=trial.day, run_id=trial.run_id, standard=str(trial.standard['path']),
                           standard_sha=trial.standard['sha'], reference=str(trial.reference),
                           reference_format=trial.reference_format, reference_sha=trial.reference_sha,
@@ -73,8 +76,8 @@ def save_comparison(trial):
                           unavailable_degrees=sorted(set(DEGREES)-trial.candidates.keys()),
                           exclude_wave_bit2=trial.exclude_wave_bit2, unavailable_inputs=trial.unavailable,
                           masked_standard_pixels=trial.masked_standard_pixels)
-            png.with_suffix('.json').write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n')
-            with png.with_suffix('.csv').open('w', newline='') as stream:
+            comparison.with_suffix('.json').write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n')
+            with comparison.with_suffix('.csv').open('w', newline='') as stream:
                 writer = csv.writer(stream)
                 writer.writerow(['degree','band_start_A','band_width_A','center_A','coverage_A','response',
                                  'fit_residual_pct','prediction_residual_pct'])
@@ -89,55 +92,90 @@ def save_comparison(trial):
     return trial.figure
 
 
+def _draw_flux(ax, wave, flux, dq, *, color, alpha=1.0):
+    spikes = ((dq & FluxDQ.SPIKE) != 0) & np.isfinite(flux)
+    ax.plot(wave, flux, color=color, lw=.85, alpha=alpha)
+    ax.scatter(wave[spikes], flux[spikes], color='#b84037', s=11, label='Suspect pixel', zorder=3)
+
+
+def _draw_result(ax, row, *, heading=None):
+    path = Path(row['product'])
+    with fits.open(path) as hdus:
+        table = hdus['SPECTRUM'].data
+        _draw_flux(ax, table['WAVE'], table['FLUX'], table['FLUX_DQ'], color='#286d9b')
+        exposure = float(hdus[0].header['EXPTIME'])
+        combined = hdus[0].header.get('NCOMBINE')
+    duration = f'{exposure:g} s' if combined is None else f'{combined} exposures, {exposure:g} s'
+    title = f'{path.name}  |  {duration}'
+    if heading:
+        title = f"{heading}: {row['object']}\n{title}"
+    ax.set_title(title, fontsize=10, loc='left')
+
+
 def save_spectrum_overview(trial, results, degree):
-    """Plot each saved spectrum at native sampling, in pages of at most six."""
-    saved = [row for row in results if row['status'] in ('saved', 'coadded')]
-    if not saved:
+    """Make one set of QA pages per object, with the response standards alongside the target."""
+    groups = {}
+    for row in results:
+        if row['status'] in ('saved', 'coadded'):
+            groups.setdefault(row['object'].casefold(), []).append(row)
+    if not groups:
         return []
+
+    model = trial.candidates[degree].model
+    standard_name = trial.standard['obj']
+    standards = []
+    for exp in trial.standards:
+        flux, _, _, dq = flux_arrays(exp, model, trial.bands)
+        standards.append((exp['table']['WAVE'], flux, dq))
+    standard_count = len(standards)
+    standard_caption = '1 exposure used' if standard_count == 1 else f'{standard_count} exposures used (overlaid)'
     directory = trial.figure.parent/'overview'/trial.run_id
-    pages = []
     page_size = 6
+    pages = []
     with product_update(trial.root) as transaction:
-        for start in range(0, len(saved), page_size):
-            page = saved[start:start+page_size]
-            cols = min(2, len(page))
-            rows = (len(page)+cols-1)//cols
-            fig, axes = plt.subplots(rows, cols, squeeze=False, sharex=True,
-                                     figsize=(6.2*cols, 2.6*rows+.9), layout='constrained')
-            try:
-                for i, (ax, row) in enumerate(zip(axes.flat, page)):
-                    path = Path(row['product'])
-                    with fits.open(path) as hdus:
-                        table = hdus['SPECTRUM'].data
-                        wave, flux = table['WAVE'], table['FLUX']
-                        spikes = ((table['FLUX_DQ'] & FluxDQ.SPIKE) != 0) & np.isfinite(flux)
-                        ax.plot(wave, flux, color='#286d9b', lw=.85)
+        # Show targets first in an unfiltered run, even when standard products are saved.
+        for name in sorted(groups, key=lambda name: name == standard_name.casefold()):
+            group = groups[name]
+            singles = [row for row in group if row['status'] == 'saved']
+            combined = next((row for row in group if row['status'] == 'coadded'), None)
+            target = combined or singles[0]
+            detail = singles if len(singles) > 1 else []
+            for start in range(0, max(1, len(detail)), page_size):
+                page = detail[start:start+page_size]
+                detail_rows = (len(page)+1)//2
+                fig, axes = plt.subplots(1+detail_rows, 2, squeeze=False, sharex=True,
+                                         figsize=(12.4, 3.75+2.6*detail_rows), layout='constrained')
+                try:
+                    standard_ax, target_ax = axes[0]
+                    for wave, flux, dq in standards:
+                        _draw_flux(standard_ax, wave, flux, dq, color='#7253a2',
+                                   alpha=.6 if standard_count > 1 else 1.0)
+                    standard_ax.set_title(f'Standard: {standard_name}\n{standard_caption}',
+                                          fontsize=10, loc='left')
+                    _draw_result(target_ax, target, heading='Combined target' if combined else 'Target exposure')
+                    for ax, row in zip(axes[1:].flat, page):
+                        _draw_result(ax, row)
+                    visible = axes.flat[:2+len(page)]
+                    for ax in axes.flat[2+len(page):]:
+                        ax.remove()
+                    for ax in visible:
                         for j, (lo, hi) in enumerate(TELLURIC):
                             ax.axvspan(lo, hi, color='#e8aa55', alpha=.18,
                                        label='Telluric band' if j == 0 else None)
-                        ax.scatter(wave[spikes], flux[spikes], color='#b84037', s=11,
-                                   label='Suspect pixel', zorder=3)
-                        exposure = float(hdus[0].header['EXPTIME'])
-                        combined = hdus[0].header.get('NCOMBINE')
-                    duration = f'{exposure:g} s' if combined is None else f'{combined} exp, {exposure:g} s'
-                    ax.set_title(f'{path.name}  |  {duration}', fontsize=10, loc='left')
-                    ax.axhline(0, color='0.55', lw=.65, zorder=0)
-                    ax.ticklabel_format(axis='y', style='sci', scilimits=(0,0))
-                    ax.tick_params(labelbottom=True)
-                    if i == 0:
-                        ax.legend(loc='best', fontsize=8)
-                for ax in list(axes.flat)[len(page):]:
-                    ax.remove()
-                axes[0, 0].set_xlim(trial.candidates[degree].model.domain)
-                fig.suptitle(f'{trial.day}  |  Calibrated spectra  |  Degree {degree}'
-                             f'  |  {start+1}–{start+len(page)} / {len(saved)}')
-                fig.supxlabel('Air wavelength (Å)')
-                fig.supylabel(r'Flux density (erg s$^{-1}$ cm$^{-2}$ Å$^{-1}$)')
-                path = directory/f'spectra_degree{degree}_{len(pages)+1:02}.png'
-                staged = transaction/path.relative_to(trial.root)
-                staged.parent.mkdir(parents=True, exist_ok=True)
-                fig.savefig(staged, dpi=140)
-                pages.append(path)
-            finally:
-                plt.close(fig)
+                        ax.axhline(0, color='0.55', lw=.65, zorder=0)
+                        ax.ticklabel_format(axis='y', style='sci', scilimits=(0,0))
+                        ax.tick_params(labelbottom=True)
+                    standard_ax.set_xlim(model.domain)
+                    target_ax.legend(loc='best', fontsize=8)
+                    subtitle = f'  |  Exposures {start+1}–{start+len(page)} / {len(detail)}' if page else ''
+                    fig.suptitle(f"{trial.day}  |  {target['object']}  |  Flux calibration, degree {degree}{subtitle}")
+                    fig.supxlabel('Air wavelength (Å)')
+                    fig.supylabel(r'Flux density (erg s$^{-1}$ cm$^{-2}$ Å$^{-1}$)')
+                    path = directory/f'spectra_degree{degree}_{len(pages)+1:02}.png'
+                    staged = transaction/path.relative_to(trial.root)
+                    staged.parent.mkdir(parents=True, exist_ok=True)
+                    fig.savefig(staged, dpi=140)
+                    pages.append(path)
+                finally:
+                    plt.close(fig)
     return pages

@@ -9,7 +9,7 @@ from shutil import copy2
 from astropy.io import fits
 import numpy as np
 
-from .dark import _archive_epoch, _temperature, detector_settings, seconds_label
+from .dark import _archive_epoch, _temperature, _validate_master_level, detector_settings, seconds_label
 from .io import sha256
 from .products import product_update
 
@@ -28,10 +28,22 @@ def archive_paths(root, *, include_combined=False):
         return {p for p in root.rglob('*') if p.is_file() and p.suffix.lower() in ('.fits', '.fit', '.fts')
                 and p.relative_to(root).parts[0] not in GENERATED}
     catalog = json.loads(index.read_text())
-    keys = ('sources', 'manual', 'products') if include_combined else ('sources', 'manual')
-    paths = {root/row['path'] for key in keys for row in catalog[key]}
-    if any(not path.resolve().is_relative_to(root.resolve()) for path in paths):
+    paths = {root/row['path'] for key in ('sources', 'manual') for row in catalog[key]}
+    products = {root/row['path']: row for row in catalog.get('products', [])} if include_combined else {}
+    if any(not path.resolve().is_relative_to(root.resolve()) for path in paths | products.keys()):
         raise ValueError('Archive index references a path outside master_dark')
+    active = {row['sha256'] for row in catalog['sources']}
+    for path, row in products.items():
+        if not path.is_file():
+            continue
+        hashes = row.get('source_hashes')
+        if hashes is None:
+            try:
+                hashes = fits.getdata(path, 'INPUTS')['SHA256'].astype(str).tolist()
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+        if len(hashes) >= 2 and set(hashes) <= active:
+            paths.add(path)
     return paths
 
 
@@ -143,9 +155,11 @@ def merge_group(paths, destination, cfg, signature):
     fits.HDUList(hdus).writeto(destination, checksum=True)
 
 
-def refresh_archive(run, manifests):
+def refresh_archive(run, manifests, *, combine=None):
     """Refresh the library from current nightly manifests and approved external files."""
     root, cfg = run.archive_dir, run.cfg
+    combine = cfg.master_archive_combine if combine is None else combine
+    temperature_unknown = 0
     with product_update(root) as stage:
         index = root/INDEX
         previous = json.loads(index.read_text()) if index.is_file() else {}
@@ -194,7 +208,7 @@ def refresh_archive(run, manifests):
             if frames & seen:
                 raise ValueError(f'Overlapping raw inputs in archived masters: {member["path"]}')
             seen.update(frames)
-            if not cfg.master_archive_combine:
+            if not combine:
                 continue
             path = stage/member['path']
             if not path.is_file():
@@ -202,25 +216,35 @@ def refresh_archive(run, manifests):
             header = fits.getheader(path)
             temp = _temperature(header, cfg)
             if temp is None:
+                temperature_unknown += 1
                 continue
             seconds = Decimal(str(header[cfg.exptime_key]))
+            if cfg.quality.max_dark_median is not None or cfg.quality.reference_enabled:
+                try:
+                    _validate_master_level(fits.getdata(path), seconds, cfg.quality)
+                except (ValueError, OSError) as exc:
+                    ignored.append(dict(path=member['path'], reason=str(exc)))
+                    continue
             # Fixed intervals prevent mixing masters outside the tolerance.
             interval = int(np.floor(temp/cfg.temperature_tolerance)) if cfg.temperature_tolerance else temp
             key = (seconds_label(seconds), header['NAXIS2'], header['NAXIS1'],
                    detector_settings(header, cfg), interval)
             groups[key].append((path, member))
-        products = [] if cfg.master_archive_combine else previous.get('products', [])
+        products = [] if combine else previous.get('products', [])
         for key, members in sorted(groups.items(), key=lambda item: repr(item[0])):
-            signature = fingerprint(dict(algorithm=1, members=[member['sha256'] for _, member in members]))
+            if len(members) < 2:
+                continue
+            hashes = [member['sha256'] for _, member in members]
+            signature = fingerprint(dict(algorithm=1, members=hashes))
             relative = Path('combined')/f'dark{key[0]}s_{fingerprint(key)[:12]}.fits'
             existing = root/relative
             if not existing.is_file() or fits.getheader(existing).get('INPSHA') != signature:
                 merge_group(members, stage/relative, cfg, signature)
             products.append(dict(path=str(relative), seconds=key[0], night=members[-1][1]['night'],
-                                 masters=len(members), signature=signature))
+                                 masters=len(members), signature=signature, source_hashes=hashes))
         current = dict(schema_version=1, sources=sources, manual=manual, products=products,
                        revisions=revisions, ignored=ignored)
         if current != previous:
             (stage/INDEX).write_text(json.dumps(current, indent=2, ensure_ascii=False)+'\n')
-    return dict(directory=str(root), masters=len(products) if cfg.master_archive_combine else 0,
-                sources=len(sources), external=len(manual), combine=cfg.master_archive_combine)
+    return dict(directory=str(root), masters=len(products) if combine else 0,
+                sources=len(sources), external=len(manual), combine=combine, temperature_unknown=temperature_unknown)

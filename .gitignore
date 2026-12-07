@@ -4,3 +4,7 @@ codes/.venv/
 codes/test_outputs/
 codes/pipeline.local.yaml
 /.venv
+/codes/development/
+/data_test/
+/workdir_test/
+/archive/

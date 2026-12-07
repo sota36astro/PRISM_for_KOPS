@@ -35,8 +35,10 @@ def overview_figure(run):
         selected = [x for x in darks if run.dark_records[x.path]['accepted'] == accepted]
         axes[0, 0].scatter([float(x.seconds) for x in selected],
             [run.dark_records[x.path]['median'] for x in selected], c=color, label=label, s=28)
-    if run.cfg.quality.reference_enabled and darks:
-        q = run.cfg.quality
+    q = run.cfg.quality
+    if q.max_dark_median is not None:
+        axes[0, 0].axhline(q.max_dark_median, color='tab:red', ls='--', lw=.9, label='Empirical median limit')
+    if q.reference_enabled and darks:
         times = np.linspace(max(q.reference_min_exptime+.01, min(float(x.seconds) for x in darks)),
                             max(float(x.seconds) for x in darks), 200)
         level = q.reference_slope*times+q.reference_intercept
@@ -83,11 +85,12 @@ def image_figure(run, image):
     raw = fits.getdata(item.path).astype(float)
     row = next((r for r in run.results if r['input'] == str(item.path)), None)
     figure, axes = plt.subplots(1, 3, figsize=(17, 6), constrained_layout=True)
-    _show(axes[0], raw, run.cfg.quality, item.path.name+'\nRaw; cyan = slit-free statistics')
+    quality = run.cfg.quality if item.role == 'dark' else run.cfg.image_quality_config
+    _show(axes[0], raw, quality, item.path.name+'\nRaw; cyan = slit-free statistics')
     if row and 'data' in row:
         master = next(m for m in run.masters if m.name == row['master'])
-        _show(axes[1], master.data, run.cfg.quality, master.name+'\nMatched master; independent display cuts')
-        _show(axes[2], row['data'], run.cfg.quality, 'Raw - master\n'+row['status'])
+        _show(axes[1], master.data, quality, master.name+'\nMatched master; independent display cuts')
+        _show(axes[2], row['data'], quality, 'Raw - master\n'+row['status'])
     else:
         for ax in axes[1:]:
             ax.axis('off')

@@ -112,11 +112,13 @@ class PreprocessConfig:
     detector_keys: tuple = ('DETECTOR', 'INSTRMEN', 'CCDSUM', 'XBINNING', 'YBINNING',
                             'GAIN', 'READMODE', 'RDOUTSPD', 'AMPMODE', 'BUNIT')
     quality: QualityConfig = field(default_factory=QualityConfig)
+    image_quality: dict = field(default_factory=dict)
     allow_single: bool = True
     master_source: str = 'auto'
     master_archive: str | None = 'master_dark'  # relative to work_root
     master_archive_update: bool = False
     master_archive_combine: bool = False
+    master_archive_use_combined: bool = True
     master_library: list = field(default_factory=list)
     temperature_keys: tuple = ('CCD-TEMP', 'CCDTEMP', 'CCD_TEMP', 'DETTEMP', 'TEMPERAT')
     temperature_tolerance: float = 2.0
@@ -125,8 +127,17 @@ class PreprocessConfig:
     dark_decisions: dict = field(default_factory=dict)
     image_decisions: dict = field(default_factory=dict)
 
+    @property
+    def image_quality_config(self):
+        if 'sample_regions' not in self.image_quality:
+            return self.quality
+        return replace(self.quality, stat_mode='edges', section='',
+                       sample_regions=self.image_quality['sample_regions'])
+
     def validate(self):
         self.quality.validate()
+        if not isinstance(self.image_quality, dict) or set(self.image_quality) - {'sample_regions'}:
+            raise ValueError('image_quality only supports sample_regions')
         if self.master_source not in ('auto', 'local', 'library'):
             raise ValueError('master_source must be auto/local/library')
         if self.residual_action not in ('hold', 'review'):
@@ -200,6 +211,21 @@ def _stats(data, cfg):
                 valid_fraction=float(np.count_nonzero(region & np.isfinite(data))/np.count_nonzero(region)))
 
 
+def _validate_master_level(data, seconds, quality):
+    check_reference = quality.reference_enabled and seconds > quality.reference_min_exptime
+    limit = quality.max_dark_median
+    if limit is None and not check_reference:
+        return
+    level = _stats(data, quality)['median']
+    if limit is not None and (not np.isfinite(level) or level > limit):
+        raise ValueError(f'Library master fails max_dark_median: measured {level:g}, limit {limit:g} counts')
+    if check_reference:
+        expected = quality.reference_slope*float(seconds)+quality.reference_intercept
+        tolerance = quality.reference_tolerance
+        if not (1-tolerance)*expected <= level <= (1+tolerance)*expected:
+            raise ValueError('Library master fails the configured empirical reference range')
+
+
 @dataclass
 class MasterDark:
     name: str
@@ -236,7 +262,8 @@ class MasterDark:
 
 
 class PreprocessingRun:
-    def __init__(self, date, *, settings_path=DEFAULT_SETTINGS, output_dir=None, options=None, use_night_file=True):
+    def __init__(self, date, *, settings_path=DEFAULT_SETTINGS, output_dir=None, options=None,
+                 use_night_file=True, require_input=True):
         self.date = normalize_date(date)
         settings, parent, sources = load_settings(settings_path, date=self.date if use_night_file else None)
         night = {normalize_date(k): v for k, v in settings.get('observations', {}).items()}.get(self.date, {})
@@ -262,7 +289,7 @@ class PreprocessingRun:
         self.output_dir = _resolve(output_dir, Path.cwd()) if output_dir else work_root/work_relative
         if self.output_dir == self.data_root or self.data_root in self.output_dir.parents:
             raise ValueError('Stage 01 output must be outside the raw data root')
-        if not self.input_dir.is_dir():
+        if require_input and not self.input_dir.is_dir():
             raise ValueError(f'Input directory not found: {self.input_dir}')
         if self.cfg.quality.input_mask:
             self.cfg.quality.input_mask = str(_resolve(self.cfg.quality.input_mask, parent))
@@ -270,7 +297,8 @@ class PreprocessingRun:
             entry['path'] = str(_resolve(entry['path'], parent))
         self.settings_sources = sources
         self.run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]
-        self.run_dir = self.output_dir/'stage01_runs'/self.run_id
+        self.product_dir = self.output_dir/'01_preprocess'
+        self.run_dir = self.output_dir/'records'/'01_preprocess'/self.run_id
         self.exposures, self.ignored, self.scan_errors = [], [], []
         self.groups, self.dark_records, self.raw_stats = {}, {}, {}
         self.masters, self.results = [], []
@@ -332,7 +360,7 @@ class PreprocessingRun:
                 continue
             counts[item.object] += 1
             number = str(counts[item.object]) if totals[item.object] > 1 else ''
-            self.outputs[item.path] = self.output_dir/f'{safe_name(item.object)}_d{number}.fits'
+            self.outputs[item.path] = self.product_dir/f'{safe_name(item.object)}_d{number}.fits'
         if len(set(self.outputs.values())) != len(self.outputs):
             raise ValueError('OBJECT names produce colliding output filenames')
         self.source_hashes = {x.path: sha256(x.path) for x in self.exposures}
@@ -356,9 +384,12 @@ class PreprocessingRun:
         if unknown:
             raise ValueError('Unknown dark decision filenames: '+', '.join(sorted(unknown)))
         self.dark_records = assess_images(self.groups, self.cfg.quality)
+        image_quality = self.cfg.image_quality_config
         for item in progress(self.exposures):
-            self.raw_stats[item.path] = _stats(fits.getdata(item.path), self.cfg.quality)
-            if item.path not in self.dark_records:
+            is_dark = item.path in self.dark_records
+            quality = self.cfg.quality if is_dark else image_quality
+            self.raw_stats[item.path] = _stats(fits.getdata(item.path), quality)
+            if not is_dark:
                 continue
             row = self.dark_records[item.path]
             row.update(self.raw_stats[item.path], automatic_accepted=row['accepted'], automatic_reason=row['reason'])
@@ -430,11 +461,13 @@ class PreprocessingRun:
             h['QCSTATE'] = 'REVIEW_REQUIRED' if fallback or overridden else 'DRAFT'
             h['STATMODE'] = self.cfg.quality.stat_mode
             h['REFMODEL'] = self.cfg.quality.reference_enabled
+            if self.cfg.quality.max_dark_median is not None:
+                h['DARKLIM'] = (self.cfg.quality.max_dark_median, 'Empirical dark median upper limit')
             h['KOPSVER'] = __version__
             if fallback:
                 h['ONESRC'] = used[0].path.name
             h.add_history('Port of spectra_dark.py: clipped sum / NVALID; no level matching or exposure scaling.')
-            self.masters.append(MasterDark(name, self.output_dir/(name+'.fits'), mean.astype(np.float32),
+            self.masters.append(MasterDark(name, self.product_dir/(name+'.fits'), mean.astype(np.float32),
                 h, items[0].seconds, items[0].settings, h['MJD'],
                 'local_single' if fallback else 'local_group',
                 [dict(path=str(x.path), sha256=sha256(x.path)) for x in used], count, dq,
@@ -484,12 +517,7 @@ class PreprocessingRun:
             dq = dq.astype(np.uint16)
         if (count is None or dq is None) and not entry.get('allow_unknown_quality', False):
             raise ValueError('BPM/NVALID missing; explicit allow_unknown_quality is required')
-        if self.cfg.quality.reference_enabled and seconds > self.cfg.quality.reference_min_exptime:
-            level = _stats(data, self.cfg.quality)['median']
-            expected = self.cfg.quality.reference_slope*float(seconds)+self.cfg.quality.reference_intercept
-            tolerance = self.cfg.quality.reference_tolerance
-            if not (1-tolerance)*expected <= level <= (1+tolerance)*expected:
-                raise ValueError('Library master fails the configured empirical reference range')
+        _validate_master_level(data, seconds, self.cfg.quality)
         source_hash = sha256(path)
         name = 'library_'+safe_name(path.stem)+'_'+source_hash[:8]
         mjd = h.get('MJD')
@@ -497,7 +525,7 @@ class PreprocessingRun:
         h['SPREDUCE'], h['KOPSVER'], h['DARKSRC'] = 'DARKAVG', __version__, 'LIBRARY'
         h['SRCSHA'] = source_hash
         notes = [] if count is not None and dq is not None else ['master_quality_unknown']
-        result = MasterDark(name, self.output_dir/(name+'.fits'), data, h, seconds,
+        result = MasterDark(name, self.product_dir/(name+'.fits'), data, h, seconds,
             detector_settings(h, self.cfg), mjd, 'library',
             [dict(path=str(path), sha256=source_hash)], count, dq, variance, h.get('NOISE1'), notes, variance_header)
         if not result.usable:
@@ -511,7 +539,7 @@ class PreprocessingRun:
             return index
         explicit = {Path(entry['path']) for entry in self.cfg.master_library}
         from .dark_archive import archive_paths
-        for path in sorted(archive_paths(self.archive_dir, include_combined=self.cfg.master_archive_combine)):
+        for path in sorted(archive_paths(self.archive_dir, include_combined=self.cfg.master_archive_use_combined)):
             if path.resolve() in explicit:
                 continue
             try:
@@ -520,9 +548,8 @@ class PreprocessingRun:
                     raise ValueError('Expected a 2D DARKAVG master')
                 if h.get('QCSTATE') in ('REJECTED', 'HOLD'):
                     raise ValueError('Master has been rejected or held')
-                if h.get('DARKSRC') == 'ARCHIVE_COADD' and (
-                    not self.cfg.master_archive_combine or _temperature(h, self.cfg) is None
-                ):
+                combined = h.get('DARKSRC') == 'ARCHIVE_COADD'
+                if combined and (not self.cfg.master_archive_use_combined or _temperature(h, self.cfg) is None):
                     continue
                 seconds = Decimal(str(h[self.cfg.exptime_key]))
                 if not seconds.is_finite() or seconds < 0:
@@ -532,7 +559,7 @@ class PreprocessingRun:
                 key = (seconds, shape, detector_settings(h, self.cfg))
                 temp = _temperature(h, self.cfg)
                 bounds = (h.get('MINTEMP', temp), h.get('MAXTEMP', temp))
-                index.setdefault(key, []).append((night, mjd, path, bounds))
+                index.setdefault(key, []).append((night, mjd, path, bounds, combined))
             except (OSError, ValueError, KeyError, TypeError, InvalidOperation) as exc:
                 self.library_errors.append(dict(path=str(path), error=str(exc)))
         return index
@@ -541,8 +568,8 @@ class PreprocessingRun:
         if self._archive_index is None:
             self._archive_index = self._index_archive()
         candidates = self._archive_index.get((item.seconds, item.shape, item.settings), [])
-        for night, mjd, path, bounds in sorted(candidates, key=lambda c: (-int(c[0]),
-                c[2].parent != self.archive_dir/'combined', abs(c[1]-item.mjd), c[2])):
+        for night, mjd, path, bounds, _ in sorted(candidates, key=lambda c: (
+                not c[4], -int(c[0]), abs(c[1]-item.mjd), c[2])):
             if night > self.date:
                 continue
             if not all(self._temperature_matches(temp, item.temperature) for temp in bounds):
@@ -597,7 +624,7 @@ class PreprocessingRun:
             if self.archive_dir and self.cfg.master_source != 'local':
                 archive = f'; searched {self.archive_dir}'
                 matching = self._archive_index.get((item.seconds, item.shape, item.settings), [])
-                later = sorted({night for night, _, _, bounds in matching if night > self.date
+                later = sorted({night for night, _, _, bounds, _ in matching if night > self.date
                                 and all(self._temperature_matches(temp, item.temperature) for temp in bounds)})
                 if later:
                     archive += f'; later master nights excluded from automatic search: {", ".join(later)}'
@@ -621,6 +648,7 @@ class PreprocessingRun:
         unknown = set(self.cfg.image_decisions)-{x.name for x in self.outputs}
         if unknown:
             raise ValueError('Unknown image decision filenames: '+', '.join(sorted(unknown)))
+        quality = self.cfg.image_quality_config
         for item in progress([item for item in self.exposures if item.path in self.outputs]):
             row = dict(input=str(item.path), source_sha256=sha256(item.path), object=item.object, role=item.role,
                        output=str(self.outputs[item.path]), status='pending', reason=None,
@@ -630,15 +658,15 @@ class PreprocessingRun:
                 selected, notes = self._choose_master(item)
                 data = fits.getdata(item.path).astype(np.float32)
                 reduced = data-selected.data
-                static_valid, _ = region_masks(data.shape, self.cfg.quality)
+                static_valid, _ = region_masks(data.shape, quality)
                 reduced[~static_valid] = np.nan
                 if selected.dq is not None:
                     reduced[(selected.dq & (2 | 4 | 8)) != 0] = np.nan
                 if selected.count is not None:
                     reduced[selected.count <= 0] = np.nan
-                stats = _stats(reduced, self.cfg.quality)
+                stats = _stats(reduced, quality)
                 delta = [stats['lower_median'], stats['upper_median']]
-                low_coverage = stats['valid_fraction'] < self.cfg.quality.min_valid_fraction
+                low_coverage = stats['valid_fraction'] < quality.min_valid_fraction
                 anomaly = low_coverage or not all(np.isfinite(x) for x in delta)
                 if self.cfg.residual_limit is not None:
                     anomaly |= any(abs(x) > self.cfg.residual_limit for x in delta if np.isfinite(x))
@@ -746,12 +774,14 @@ class PreprocessingRun:
     def _stage_products(self, stage, diagnostics):
         if self.run_dir.exists():
             self.run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]
-            self.run_dir = self.output_dir/'stage01_runs'/self.run_id
+            self.run_dir = self.output_dir/'records'/'01_preprocess'/self.run_id
             for row in self.results:
                 if row['status'] == 'held':
                     row['write_path'] = self.run_dir/'quarantine'/Path(row['output']).name
         run_stage = stage/self.run_dir.relative_to(self.output_dir)
         run_stage.mkdir(parents=True)
+        product_stage = stage/self.product_dir.relative_to(self.output_dir)
+        product_stage.mkdir()
         self.save_conflicts = []
         index_path = preprocess_index(self.output_dir)
         active = bool(self.outputs) or index_path.exists()
@@ -776,7 +806,7 @@ class PreprocessingRun:
                 elif not variance.header.get('VARTYPE'):
                     variance.header['VARTYPE'] = 'UNSPECIFIED'
                 extensions.append(variance)
-            fits.HDUList(extensions).writeto(stage/master.path.name, checksum=True)
+            fits.HDUList(extensions).writeto(product_stage/master.path.name, checksum=True)
         for row in self.results:
             if 'write_path' not in row:
                 continue
@@ -789,8 +819,12 @@ class PreprocessingRun:
             from .dark_diagnostics import overview_figure
             import matplotlib.pyplot as plt
             figure = overview_figure(self)
-            figure.savefig(run_stage/'quality_overview.png', dpi=130)
-            plt.close(figure)
+            figure_path = stage/'figures'/'01_preprocess'/self.run_id/'quality_overview.png'
+            figure_path.parent.mkdir(parents=True)
+            try:
+                figure.savefig(figure_path, dpi=130)
+            finally:
+                plt.close(figure)
         self.manifest = self.run_dir/'manifest.json'
         record = dict(schema_version=1, stage=1, date=self.date, software_version=__version__,
             input_dir=str(self.input_dir), output_dir=str(self.output_dir),
@@ -798,7 +832,7 @@ class PreprocessingRun:
             sources=[dict(path=str(x.path), object=x.object, role=x.role, seconds=str(x.seconds),
                           mjd=x.mjd, sha256=sha256(x.path)) for x in self.exposures],
             dark_quality=[dict(input=str(path), **row) for path, row in self.dark_records.items()],
-            masters=[dict(master.to_dict(), sha256=sha256(stage/master.path.name)) for master in self.masters],
+            masters=[dict(master.to_dict(), sha256=sha256(product_stage/master.path.name)) for master in self.masters],
             results=self.result_table(), rates=self.rates(), ignored=self.ignored,
             scan_errors=self.scan_errors, library_errors=self.library_errors,
             save_conflicts=[], active_for_extraction=active)
@@ -811,12 +845,12 @@ class PreprocessingRun:
         if active:
             # An authoritative list prevents rejected frames resurfacing from data/legacy products.
             index = dict(schema_version=1, stage=1, date=self.date, manifest=str(self.manifest),
-                accepted=[dict(path=row['output'], sha256=sha256(stage/Path(row['output']).name))
+                accepted=[dict(path=row['output'], sha256=sha256(product_stage/Path(row['output']).name))
                           for row in self.results if row['status'] == 'saved'],
                 excluded=[dict(input=row['input'], object=row['object'], output=row['output'],
                                status=row['status'], reason=row['reason'])
                           for row in self.results if row['status'] != 'saved'])
-            (stage/'stage01_index.json').write_text(json.dumps(index, indent=2, allow_nan=False)+'\n')
+            (run_stage.parent/'stage01_index.json').write_text(json.dumps(index, indent=2, allow_nan=False)+'\n')
         return self.manifest
 
     def _write_tables(self, directory):
@@ -879,9 +913,10 @@ class PreprocessingRun:
                     same = same and fits.getheader(path).get('DARKFILE') == row['header']['DARKFILE']
             comparisons.append(bool(same))
         for master in self.masters:
-            same = master.path.is_file()
+            path = master.path if master.path.is_file() else self.output_dir/master.path.name
+            same = path.is_file()
             if same:
-                with fits.open(master.path) as hd:
+                with fits.open(path) as hd:
                     same = np.array_equal(hd[0].data, master.data, equal_nan=True)
                     for name, array in [('NVALID', master.count), ('BPM', master.dq), ('VAR', master.variance)]:
                         if array is not None:

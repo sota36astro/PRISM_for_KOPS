@@ -1,7 +1,9 @@
 """Terminal summaries and an append-only transcript for the reduction CLIs."""
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime
+import os
 from pathlib import Path
+import subprocess
 import sys
 import traceback
 
@@ -53,6 +55,36 @@ class ReductionConsole:
         finally:
             print(file=self.terminal, flush=True)
 
+    def show_figure(self, path, *, label='Review plot'):
+        self.say(f'{label}: {path}')
+        if sys.platform != 'darwin' and not (os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY')):
+            self.say('No display is available. Open the saved plot above.')
+            return
+        opener = 'open' if sys.platform == 'darwin' else 'xdg-open'
+        try:
+            viewer = subprocess.Popen(
+                [opener, str(Path(path).resolve())], stdin=subprocess.DEVNULL,
+                stdout=self.log, stderr=self.log, start_new_session=True,
+            )
+            status = viewer.wait(timeout=0.5)
+        except subprocess.TimeoutExpired:
+            return
+        except OSError as exc:
+            print(f'{opener}: {exc}', file=self.log)
+            status = 1
+        if status:
+            self.say('Could not open the image viewer. Open the saved plot above.')
+
+    def show_overview(self, pages, *, label):
+        if not pages:
+            self.say('No calibrated spectra to display.')
+            return
+        if len(pages) > 1:
+            self.say(f'All {len(pages)} pages: {pages[0].parent}')
+        for i, page in enumerate(pages, start=1):
+            page_label = f'{label} ({i}/{len(pages)})' if len(pages) > 1 else label
+            self.show_figure(page, label=page_label)
+
     def ask(self, prompt):
         self.say(prompt)
         answer = input('')
@@ -60,30 +92,48 @@ class ReductionConsole:
         return answer
 
 
+def _log_path(directory, day):
+    return Path(directory)/f'KOPS_reduction_{day}.log'
+
+
+def notebook_run(directory, day, stage, process):
+    result = []
+    def save(console):
+        result.append(process())
+        console.say('Notebookの保存完了')
+        return 0
+    status = logged_run(directory, day, stage, save)
+    if status:
+        path = _log_path(directory, day)
+        raise RuntimeError(f'{stage}のNotebook保存に失敗しました。詳細: {path}')
+    return result[0]
+
+
 def logged_run(directory, day, stage, process):
-    directory.mkdir(parents=True, exist_ok=True)
-    path = directory/f'KOPS_reduction_{day}.log'
+    path = _log_path(directory, day)
+    path.parent.mkdir(parents=True, exist_ok=True)
     terminal = sys.stdout
     with path.open('a', encoding='utf-8', buffering=1) as stream:
         console = ReductionConsole(terminal, stream)
         with redirect_stdout(stream), redirect_stderr(stream):
             print(f'\n===== {datetime.now().astimezone().isoformat(timespec="seconds")} =====')
             console.say(f'# {stage}  {day}')
-            console.say(f'ログ  {path}')
+            print(f'Python: {sys.executable}')
+            console.say(f'Log: {path}')
             try:
                 code = process(console)
             except (OSError, ValueError, KeyError, TypeError, RuntimeError, yaml.YAMLError) as exc:
                 print(f'{type(exc).__name__}: {exc}')
                 for note in getattr(exc, '__notes__', []):
                     print(note)
-                console.say('処理失敗（詳細はログ）')
+                console.say('Run failed. See the log for details.')
                 code = 2
             except Exception:
                 traceback.print_exc(file=stream)
-                console.say('処理失敗（詳細はログ）')
+                console.say('Run failed. See the log for details.')
                 code = 2
             except KeyboardInterrupt:
-                console.say('処理を中断しました')
+                console.say('Run interrupted.')
                 code = 130
-            print(f'終了コード {code}', flush=True)
+            print(f'Exit code: {code}', flush=True)
             return code

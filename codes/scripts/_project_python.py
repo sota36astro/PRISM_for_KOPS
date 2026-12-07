@@ -11,7 +11,6 @@ def ensure_project_python():
         return
     interpreter = environment/'bin/python'
     if not interpreter.is_file():
-        print(f'専用環境がありません。bash {project}/scripts/setup_environment.sh を実行してください。', file=sys.stderr)
+        print(f'Project environment not found. Run: bash {project}/scripts/setup_environment.sh', file=sys.stderr)
         raise SystemExit(2)
-    print(f'専用Pythonへ切り替えます: {interpreter}', file=sys.stderr, flush=True)
     os.execv(str(interpreter), [str(interpreter), str(Path(sys.argv[0]).resolve()), *sys.argv[1:]])

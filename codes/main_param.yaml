@@ -1,94 +1,45 @@
-# このPCで通常使う設定。未指定の項目は default_param.yaml から継承します。
-# 相対パスはこのファイルの場所を基準にします。
+# 日常の調整はこのファイルで行う。相対パスはこのファイルの場所を基準にする。
+# 配布時の入出力先。必要に応じて手元の配置に合わせる。
 data_root: ../data
 work_root: ../workdir
-date_directory: "{date}/spec"       # data_root からの相対パス
-work_date_directory: "{date}"       # work_root からの相対パス
-# 全観測日に共通する天体別の役割。FITS の OBJECT 名を指定すると、自動判定より優先します。
-objects: {}
-# 記入例（上の objects: {} を次の2行で置き換える）
-# objects:
-#   Feige34: {role: standard}
 
-defaults:
-  trace:
-    search_radius: 12           # 空間方向の探索半径 [pixel]
-  extraction:
-    aperture_width: 10.0        # 開口の全幅 [pixel]
-    background_intervals: [[-25, -10], [10, 25]]  # traceからの距離 [pixel]
+# 01 ダーク選択。auto は当夜を優先し、適合するダークがなければライブラリを参照する。
 preprocessing:
   master_source: auto
-  master_archive: master_dark   # work_root 基準。品質確認済みマスターの保管先
-  master_archive_combine: false # 検出器温度が記録されるまでは個別マスターを使う
   quality:
-    edge_rows: 64               # スリット外の上下各帯の幅 [pixel]
-  residual_limit: null          # 減算後の上下端中央値の許容絶対値 [count]
+    # KOPSの観測例に基づく経験則。ダークの判定領域の中央値が上限を超えたら除外する。
+    max_dark_median: 3000  # カウント。null でこの上限を使わない。
+  image_quality:
+    # 対象天体・標準星・比較灯の生画像とダーク減算後に共通の測定領域。
+    # [分散始点, 分散終点, 空間始点, 空間終点]。0始まり、両端を含む。
+    sample_regions:
+      - [51, 1002, 100, 282]
+      - [51, 1002, 631, 813]
 
-observations:
-  '260930':
-    flux:
-      standard: bd174708
-    preprocessing:
-      # 翌日の100秒個別master。全7露出で減算後の上下端残差を確認済み。
-      master_library:
-        - path: ../workdir/master_dark/dark100_20261001_g01.fits
-          approved: true
-  '261016':
-    flux:
-      standard: bd254655
-    preprocessing:
-      # SN2026aaivの600秒。翌夜の個別masterを試し、減算後の上下端残差を確認済み。
-      master_library:
-        - path: ../workdir/master_dark/inputs/261017/dark600_20261017_g06_79b62a156ca1b0d9.fits
-          approved: true
-  '261017':
-    flux:
-      standard: Feige34
-  '261021':
-    flux:
-      standard: HD338808  # 当夜の暫定指定。波長範囲は旧参照表に制約される
-  # 261130で検証した品質判定。workdir を作り直しても適用する。
-  '261130':
-    preprocessing:
-      quality:
-        # [分散始点, 分散終点, 空間始点, 空間終点]、0始まり・両端を含む
-        sample_regions:
-          - [51, 1002, 100, 282]
-          - [51, 1002, 631, 813]
-        reference_enabled: true
-        reference_slope: 0.55
-        reference_intercept: 200.0
-        reference_tolerance: 0.3
-        reference_min_exptime: 10.0
-      residual_limit: 100.0
-      residual_action: hold
+# 02 トレースと抽出。開口幅は全幅、背景範囲はトレース中心からのオフセット［pixel］。
+defaults:
+  trace:
+    search_radius: 12
+  extraction:
+    aperture_width: 10.0
+    background_intervals: [[-25, -10], [10, 25]]
 
-# 03 波長校正。夜ごとの上書きは night_param.yaml の wavelength に指定。
+# 03 He+Ar 比較灯による波長校正。
 wavelength:
   lamp_object: He+Ar
-  line_list: configs/hear_lines.csv   # この設定ファイル基準。pixel は0始まり
-  degree: 6                           # 逆波長をフィットする Legendre 多項式の次数
-  search_radius: 4.0                  # 各比較線を探す半径 [pixel]
-  grid_step_A: null                   # 例 5.0 で等間隔の積分カウント表も保存 [Å]
-
-# 04 強度校正。登録した参照ファイルへの相対パスはこの設定ファイル基準。
-flux:
+  line_list: configs/hear_lines.csv
   degree: 6
+
+# 04 強度校正。standards のキーは観測FITSの OBJECT に対応する。
+flux:
+  degree: 7
   coadd: true
-  standard_ratio_limit: 1.5    # 標準星の共通帯域で許容する露出間の感度比（上限とその逆数）
-  coadd_exclude: []           # 例 [HR718_d1_a_w.fits]。合成から外す03出力ファイル名
-  exclude_wave_bit2: false     # 03のモデル間差フラグを感度フィットから外す場合は true
   standards:
-    Feige34:
-      path: reference_data/standards/feige34_stis_006.fits
-      format: calspec
     bd254655:
       path: reference_data/standards/bd_25d4655_002.fits
-      format: calspec
       target_id: BD+25D4655
     bd174708:
       path: reference_data/standards/bd_17d4708_stisnic_007.fits
-      format: calspec
       target_id: BD+17D4708
     HD338808:
       path: reference_data/standards/bd253941_irscal.dat
@@ -99,3 +50,43 @@ flux:
     HR718:
       path: reference_data/standards/fhr718.dat
       format: eso
+
+# 過去の観測を再現するための観測日別設定。当夜の変更は night_param.yaml を優先。
+observations:
+  '260930':
+    flux:
+      standard: bd174708
+  '261006':
+    flux:
+      # 観測時にOBJECTへ付けた接尾辞に合わせ、既存の参照表とマスクを使う。
+      standards:
+        BD254655_A:
+          path: reference_data/standards/bd_25d4655_002.fits
+          target_id: BD+25D4655
+          mask_object: bd254655
+        HD338808_A:
+          path: reference_data/standards/bd253941_irscal.dat
+          format: iraf_ab
+  '261016':
+    flux:
+      standard: bd254655
+  '261017':
+    flux:
+      standard: Feige34  # 再解析時は --reference に旧参照表を指定
+  '261021':
+    flux:
+      standard: HD338808  # 当夜の暫定指定。波長範囲は旧参照表に制約される
+  # 261130で検証した品質判定。workdir を作り直しても適用する。
+  '261130':
+    preprocessing:
+      quality:
+        # この夜の生ダークの品質判定領域。0始まり、両端を含む。
+        sample_regions:
+          - [51, 1002, 100, 282]
+          - [51, 1002, 631, 813]
+        reference_enabled: true
+        reference_slope: 0.55
+        reference_intercept: 200.0
+        reference_tolerance: 0.3
+        reference_min_exptime: 10.0
+      residual_limit: 100.0

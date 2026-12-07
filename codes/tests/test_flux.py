@@ -54,6 +54,53 @@ def test_later_wave_failure_supersedes_an_older_saved_product(tmp_path):
     assert latest_wavelength(tmp_path)['spectrum']['status'] == 'failed'
 
 
+def test_standard_selection_balances_time_and_airmass_and_keeps_manual_override(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from kops import flux_workflow as flux
+
+    def exposure(name, minutes, airmass, *, role='standard', setup='same'):
+        path = tmp_path / f'{name}.fits'
+        return dict(obj=name, role=role, path=path, stem=path.stem, source=path, setup=setup,
+                    mjd=61000 + minutes/1440, airmass=airmass, header={'EXPTIME': 100})
+
+    exposures = [
+        exposure('Target', 0, 1.2, role='science'),
+        exposure('OtherTarget', 120, 1.6, role='science'),
+        exposure('TimeClose', 5, 1.5),
+        exposure('Balanced', 30, 1.23),
+        exposure('Invalid', 0, 1.2),
+        exposure('DifferentSetup', 0, 1.2, setup='different'),
+    ]
+    jobs = [dict(object=exp['obj'], input=str(exp['path'])) for exp in exposures]
+    plan = SimpleNamespace(date='261006', output_dir=tmp_path, run_id='test', jobs=jobs)
+    settings = dict(flux=dict(standards={exp['obj']: {} for exp in exposures if exp['role'] == 'standard'}))
+    monkeypatch.setattr(flux, 'plan_night', lambda *a, **kw: plan)
+    monkeypatch.setattr(flux, 'load_settings', lambda *a, **kw: (settings, tmp_path, []))
+    monkeypatch.setattr(flux, 'nightly_output', lambda *a, **kw: (tmp_path, '261006'))
+    monkeypatch.setattr(flux, 'read_exposure',
+                        lambda job, *args: next(exp for exp in exposures if exp['obj'] == job['object']))
+    monkeypatch.setattr(flux, '_flag_spikes', lambda *args: None)
+
+    def fit_response(standards, *args):
+        if standards[0]['obj'] == 'Invalid':
+            raise ValueError('No usable response bands')
+        return standards, [], {}, {}, tmp_path/'reference', 'calspec', 'hash', {6: object()}
+
+    monkeypatch.setattr(flux, '_standard_response', fit_response)
+    trial = flux.prepare_flux('261006', ['Target'])
+    selection = trial.standard_checks['selection']
+    assert [exp['obj'] for exp in trial.inputs] == ['Target']
+    assert trial.standard['obj'] == 'Balanced'
+    assert selection['mode'] == 'automatic'
+    assert np.isclose(selection['selected']['score'], .8)
+    assert {c['object']: c['status'] for c in selection['candidates']} == {
+        'TimeClose': 'candidate', 'Balanced': 'selected', 'Invalid': 'rejected'}
+    manual = flux.prepare_flux('261006', ['Target'], options={'standard': 'TimeClose'})
+    assert manual.standard['obj'] == 'TimeClose'
+    assert manual.standard_checks['selection']['mode'] == 'manual'
+
+
 def test_repeat_standard_excludes_a_large_throughput_outlier():
     import pytest
 

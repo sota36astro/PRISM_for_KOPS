@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kops-analysis"
-version = "0.4.0"
-description = "Native-pixel 1D extraction for KOspec dark-subtracted images"
+version = "1.0.0"
+description = "PRISM for KOPS spectroscopy reduction and quality inspection"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "numpy>=1.24",

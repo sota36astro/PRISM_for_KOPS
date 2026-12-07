@@ -20,7 +20,6 @@ from .wave_grid import wavelength_grid
 @dataclass
 class WaveNight:
     day: str
-    output: Path
     jobs: list
     lamps: list
     cfg: WaveConfig
@@ -28,6 +27,14 @@ class WaveNight:
     reference_sha: str
     run_id: str
     publish_root: Path
+
+    @property
+    def output(self):
+        return self.publish_root/'03_wavelength'
+
+    @property
+    def records_dir(self):
+        return self.publish_root/'records'/'03_wavelength'
 
     @property
     def figure_dir(self):
@@ -57,7 +64,8 @@ def prepare_wave(date, objects=None, *, settings_path=DEFAULT_SETTINGS, output_d
             lamps.append(path)
     # A later failed extraction supersedes an older FITS of the same name.
     latest = {}
-    for file in sorted(plan.output_dir.glob('extraction_run_*.json'), key=lambda p: p.stat().st_mtime_ns):
+    manifests = [*plan.output_dir.glob('extraction_run_*.json'), *plan.records_dir.glob('extraction_run_*.json')]
+    for file in sorted(manifests, key=lambda p: (p.stat().st_mtime_ns, p.name)):
         manifest = json.loads(file.read_text())
         if manifest['plan']['date'] == plan.date:
             latest.update({row['input']: row for row in manifest['results']})
@@ -66,17 +74,20 @@ def prepare_wave(date, objects=None, *, settings_path=DEFAULT_SETTINGS, output_d
         src = Path(j['input'])
         status = latest.get(str(src), {})
         recorded = (status.get('products') or {}).get('spectrum')
-        canonical = extraction_path(plan.output_dir, src.stem)
+        canonical = extraction_path(plan.spectrum_dir, src.stem)
+        legacy = extraction_path(plan.output_dir, src.stem, allow_legacy=True)
         # A missing product from a new run must not resurrect an older extraction.
-        allow_legacy = not recorded or Path(recorded).name != canonical.name
-        path = extraction_path(plan.output_dir, src.stem, allow_legacy=allow_legacy)
+        candidates = (canonical, legacy)
+        path = next((p for p in candidates if str(p) == recorded), None)
+        if path is None:
+            path = canonical if canonical.exists() or recorded else legacy
+        qa = plan.records_dir if path.parent == plan.spectrum_dir else path.parent
         eligible = status.get('status', 'saved') == 'saved' and path.is_file()
-        jobs.append(dict(source=src, spectrum=path, object=j['object'], role=j['role'],
+        jobs.append(dict(source=src, spectrum=path, qa=qa/(src.stem+'_qa.json'), object=j['object'], role=j['role'],
                          ready=eligible, prior_status=status.get('status', 'no_manifest')))
     from .reduction_log import nightly_output
-    directory, _ = nightly_output(plan.date, settings_path, output_dir or plan.output_dir/'wavelength')
-    root = plan.output_dir if output_dir is None else directory
-    return WaveNight(plan.date, directory, jobs, lamps, cfg, references, reference_sha, plan.run_id, root)
+    root, _ = nightly_output(plan.date, settings_path, output_dir)
+    return WaveNight(plan.date, jobs, lamps, cfg, references, reference_sha, plan.run_id, root)
 
 
 def select_lamp(source, lamps):
@@ -113,7 +124,7 @@ def evaluate(night, job):
         if (header['SPREDUCE'] != 'EXTRACT1D' or header['SRCSHA'] != sha256(source)
                 or Path(header['SRCFILE']).name != source.name or header['OBJECT'] != job['object']):
             raise ValueError('Stage 02 product does not match the current stage 01 input')
-        qa = json.loads(spec.with_name(source.stem+'_qa.json').read_text())
+        qa = json.loads(job['qa'].read_text())
         if qa['metadata']['source_sha256'] != header['SRCSHA']:
             raise ValueError('Stage 02 provenance does not match its spectrum')
         axis = qa['metadata']['dispersion_axis_fits']
@@ -141,20 +152,20 @@ def evaluate(night, job):
 def save_wave(night, job, result, make_plot):
     arc, rows, arrays, report = result
     stem = job['source'].stem+'_wave'
-    products = dict(lines=stem+'_lines.csv', qa=stem+'_qa.json')
+    record_dir = night.records_dir if arrays is not None else night.records_dir/'failed'/night.run_id
+    paths = dict(lines=record_dir/(stem+'_lines.csv'), qa=record_dir/(stem+'_qa.json'))
     if arrays is not None:
-        products['spectrum'] = extraction_path(night.output, job['source'].stem).stem+'_w.fits'
-    if arrays is None:
-        # Keep a previous successful spectrum and its provenance together.
-        products = {k: f'failed/{night.run_id}/{v}' for k, v in products.items()}
+        paths['spectrum'] = night.output/(job['source'].stem+'_a_w.fits')
     if make_plot:
         figure_dir = night.figure_dir if arrays is not None else night.figure_dir/'failed'/night.run_id
         figure_path = figure_dir/(stem+'.png')
-        products['diagnostic'] = str(figure_path.relative_to(night.output, walk_up=True))
+        paths['diagnostic'] = figure_path
+    products = {key: str(path.relative_to(night.output, walk_up=True)) for key, path in paths.items()}
     with product_update(night.publish_root) as transaction:
-        stage = transaction/night.output.relative_to(night.publish_root)
-        (stage/products['lines']).parent.mkdir(parents=True, exist_ok=True)
-        with (stage/products['lines']).open('w', newline='') as f:
+        staged = {key: transaction/path.relative_to(night.publish_root) for key, path in paths.items()}
+        for path in staged.values():
+            path.parent.mkdir(parents=True, exist_ok=True)
+        with staged['lines'].open('w', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
@@ -179,23 +190,21 @@ def save_wave(night, job, result, make_plot):
                 hdr.add_history('4 interval lacks a passing held-out check. WAVE in air Angstrom.')
                 if night.cfg.grid_step_A is not None:
                     hdus.append(wavelength_grid(hdus['SPECTRUM'], night.cfg.grid_step_A))
-                hdus.writeto(stage/products['spectrum'], checksum=True)
+                hdus.writeto(staged['spectrum'], checksum=True)
         if make_plot:
             import matplotlib.pyplot as plt
             fig = wave_figure(arc, rows, arrays, f"{job['object']}   {job['source'].name}   {report['state']}", report=report)
             try:
-                staged_figure = transaction/figure_path.relative_to(night.publish_root)
-                staged_figure.parent.mkdir(parents=True, exist_ok=True)
-                fig.savefig(staged_figure, dpi=130)
+                fig.savefig(staged['diagnostic'], dpi=130)
             finally:
                 plt.close(fig)
-        (stage/products['qa']).write_text(json.dumps(report | {'products': products}, indent=2, allow_nan=False))
+        staged['qa'].write_text(json.dumps(report | {'products': products}, indent=2, allow_nan=False))
     return products
 
 
 def run_wave(night, *, make_plot=True, console=None):
     results = []
-    jobs = console.stage('比較灯の抽出・波長校正')(night.jobs) if console else night.jobs
+    jobs = console.stage('Extracting lamp spectra and calibrating wavelengths')(night.jobs) if console else night.jobs
     for job in jobs:
         row = dict(input=str(job['spectrum']), object=job['object'], products={})
         if not job['ready']:
@@ -214,8 +223,11 @@ def run_wave(night, *, make_plot=True, console=None):
         results.append(row)
         if console:
             print(row)
-            label = {'saved':'波長校正・保存', 'skipped':'対象外（02未完了）','failed':'校正失敗'}[row['status']]
+            label = {'saved': 'Calibrated and saved', 'skipped': 'Skipped (no stage 02 spectrum)',
+                     'failed': 'Calibration failed'}[row['status']]
             console.say(f"  {job['source'].name}  {label}")
-    with product_update(night.output) as stage:
-        (stage/f'wave_run_{night.run_id}.json').write_text(json.dumps(results, indent=2, ensure_ascii=False))
+    with product_update(night.publish_root) as stage:
+        records = stage/night.records_dir.relative_to(night.publish_root)
+        records.mkdir(parents=True)
+        (records/f'wave_run_{night.run_id}.json').write_text(json.dumps(results, indent=2, ensure_ascii=False))
     return results
